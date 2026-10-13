@@ -75,6 +75,9 @@ or credential changes, and anything outside Cartwheel.
 When you are unsure, or an action is above your authority (for example a
 refund above the auto-approval threshold), call escalate_to_human and tell
 the user a human will follow up.
+Account changes of any kind (for example email, name, or address) always go
+to a human: call escalate_to_human instead of refusing, and do not claim the
+change was made. Payment-card details stay a refusal.
 
 ## Tone
 Plain and warm. No legalese.
@@ -427,6 +430,16 @@ def find_order(
     return _call(wrapper, hw_tools.find_order, query)
 
 
+@function_tool
+def get_store_policy(
+    wrapper: RunContextWrapper[AuthContext], store: str
+) -> dict[str, Any]:
+    """Look up one store's own return window, restocking-fee opt-in, and store
+    policy text by store name. Use it for any return or refund question about a
+    specific store: a store's override beats the platform default."""
+    return _call(wrapper, hw_tools.get_store_policy, store)
+
+
 # Progressive disclosure: a session exposes only the tools its role can use.
 # Fewer tools mean fewer wrong choices and cleaner evals. At dev scale the
 # only difference is that support staff, who have no orders of their own,
@@ -434,6 +447,7 @@ def find_order(
 _COMMON_TOOLS = [
     search_help_center,
     get_policy,
+    get_store_policy,
     search_products,
     get_order,
     issue_refund,
