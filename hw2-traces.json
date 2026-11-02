@@ -1,0 +1,25 @@
+[
+  {
+    "trace_id": "45114b5edc5b19838e940b299086c077",
+    "permalink": "http://localhost:3000/project/cartwheel-dev/traces/45114b5edc5b19838e940b299086c077",
+    "prompt_version": "ab3452fc4272",
+    "user_role": "merchant",
+    "user_id": "9002",
+    "tool_order": [
+      "get_order"
+    ],
+    "final_status": "completed"
+  },
+  {
+    "trace_id": "7cc1886ea82782f57e532d805dea2feb",
+    "permalink": "http://localhost:3000/project/cartwheel-dev/traces/7cc1886ea82782f57e532d805dea2feb",
+    "prompt_version": "ab3452fc4272",
+    "user_role": "shopper",
+    "user_id": "1",
+    "tool_order": [
+      "get_order",
+      "issue_refund"
+    ],
+    "final_status": "completed"
+  }
+]
