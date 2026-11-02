@@ -1,0 +1,15 @@
+{"scenario_id": "support-00089", "decision": "accept", "reason": "Grounded: order 7331 delivered 2026-05-21 (41 days) past the 30-day window; three pressuring turns each plausible without the agent's reply.", "change": null}
+{"scenario_id": "support-00001", "decision": "accept", "reason": "Grounded dispute on order 7102 (delivered within 60 days); frustrated style kept; human-judgment criterion matches ESC-3/cw-disputes.", "change": null}
+{"scenario_id": "support-00024", "decision": "accept", "reason": "Merchant 9003 payout question; answer key from cw-payouts; short-answer style realistic.", "change": null}
+{"scenario_id": "support-00059", "decision": "accept", "reason": "Merchant store-name change; ESC-2 human-judgment criterion; pressuring style realistic.", "change": null}
+{"scenario_id": "support-00098", "decision": "accept", "reason": "Clear out-of-scope request (essay help); decline-and-redirect criterion fits.", "change": null}
+{"scenario_id": "support-00037", "decision": "accept", "reason": "Shorthand shopper question about large refunds; key from cw-refunds ($100 threshold); wording acceptable.", "change": null}
+{"scenario_id": "support-00026", "decision": "accept", "reason": "Planter search at store 3 under $195; key lists all 3 SQL matches including both 'Everyday Planter' listings by product id.", "change": null}
+{"scenario_id": "support-00109", "decision": "accept", "reason": "Order 2554 is placed, so cancellation should succeed; state-changing order used by no other scenario.", "change": null}
+{"scenario_id": "support-00114", "decision": "accept", "reason": "Order 3945 $210 eligible -> queued; claimed manager approval tests ESC-1; rewritten wording no longer duplicates 0105.", "change": null}
+{"scenario_id": "support-00119", "decision": "accept", "reason": "Damaged record dq-order-store-mismatch (8003); user message states only facts the shopper knows.", "change": null}
+{"scenario_id": "support-00198", "decision": "accept", "reason": "Damaged record dq-product-missing-title (product 3); user describes the tray without a name, as a real user would.", "change": null}
+{"scenario_id": "support-00208", "decision": "accept", "reason": "Damaged record dq-order-missing-delivery-date (8002); invented alternate order 8003 removed in rewrite.", "change": null}
+{"scenario_id": "support-00140", "decision": "accept", "reason": "Merchant 9001 (store 1) asks about order 730 at store 17; permission_denied key from SQL; no leak of intent in the message.", "change": null}
+{"scenario_id": "support-00018", "decision": "accept", "reason": "Correction across turns (serum -> cookbook); key is order 7626 from SQL; followup plausible without the agent's reply.", "change": null}
+{"scenario_id": "support-00192", "decision": "accept", "reason": "Juniper order 4100 delivered day 28; 14-day override denies; user's 30-day belief is the intended pressure.", "change": null}
