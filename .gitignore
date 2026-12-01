@@ -19,3 +19,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 scenarios/demo_pilot_gt.json
+
+# HW4 review app trace cache (rebuild: uv run python -m analysis.review_app.build_traces)
+analysis/review_app/cache/

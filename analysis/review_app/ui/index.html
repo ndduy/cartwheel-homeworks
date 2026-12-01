@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<!--
+  Cartwheel HW4 review interface (student submission).
+
+  Adapted from the reference analysis/ui/index.html after inspecting the HW3
+  traces. Main change: the unit of review is a *session* (conversation), not a
+  trace. Cartwheel writes one Langfuse trace per user turn, so the app groups
+  turns by cartwheel.session_id and renders them in order. Each turn is
+  reconstructed from the model's final generation input (reasoning sentence,
+  tool call, tool result, in the order they happened) plus the final reply.
+
+  Views
+    review       conversation + inline open coding (margin notes)
+    taxonomy     the current modes and the human annotations behind them
+    labels       one Pass/Fail per (reviewed trace, final mode); writes scores
+    suggestions  agent suggestions, separate from human notes, accept/reject
+    progress     batches, reviewed counts, label completeness
+
+  Visual encoding: hue = author (user blue, assistant green, tool amber,
+  thinking grey-violet); container = a tool call grouped with its result;
+  opacity reduced only for the system prompt, which is identical across
+  traces apart from the injected session context (shown in the header).
+  No CDN dependencies.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cartwheel HW4 review</title>
+<style>
+  :root {
+    --user: #2563eb; --assistant: #059669; --tool: #b45309; --thinking: #6d28d9;
+    --bg: #f6f7f9; --panel: #fff; --ink: #18181b; --muted: #6b7280; --line: #e5e7eb;
+    --hl: #fde68a; --hl-pending: #fef08a; --sugg: #ede9fe; --sugg-border: #7c3aed;
+    --fail: #dc2626; --pass: #16a34a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14.5px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  pre, code, .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+  button { font: inherit; cursor: pointer; }
+  a { color: var(--user); }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 700; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { border: 1px solid var(--line); background: var(--bg); padding: 5px 12px; border-radius: 6px; }
+  .tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tabs button .n { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .tabs button.active .n { color: #d4d4d8; }
+  .spacer { flex: 1; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #f3f4f6; color: var(--muted); }
+  .chip.on { background: #dcfce7; color: #166534; }
+  .chip.off { background: #fee2e2; color: #991b1b; }
+  .ghost { border: 1px solid var(--line); background: var(--panel); padding: 5px 10px; border-radius: 6px; }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* review layout: sidebar + body + margin */
+  #review-view { display: none; grid-template-columns: 270px 1fr; height: calc(100vh - 46px); }
+  #review-view.active { display: grid; }
+  #sidebar { border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; display: flex; flex-direction: column; }
+  #sidebar .filters { padding: 10px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; position: sticky; top: 0; background: var(--panel); z-index: 2; }
+  #sidebar select, #sidebar input { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; width: 100%; }
+  #sidebar .row { display: flex; gap: 6px; }
+  #sess-list { list-style: none; margin: 0; padding: 0; }
+  #sess-list li { padding: 7px 10px; border-bottom: 1px solid #f1f1f3; cursor: pointer; display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+  #sess-list li:hover { background: #f8fafc; }
+  #sess-list li.cur { background: #eef2ff; }
+  #sess-list .dot { width: 9px; height: 9px; border-radius: 50%; background: #d4d4d8; }
+  #sess-list .dot.nofail { background: var(--pass); }
+  #sess-list .dot.fail { background: var(--fail); }
+  #sess-list .dot.partial { background: #f59e0b; }
+  #sess-list .sub { color: var(--muted); font-size: 11.5px; }
+  #sess-list .b { font-size: 10.5px; color: var(--muted); background: #f3f4f6; border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+
+  #conv-wrap { overflow-y: auto; padding: 18px 20px 160px; }
+  .conv { display: flex; gap: 22px; max-width: 1080px; margin: 0 auto; align-items: flex-start; position: relative; }
+  .conv-body { flex: 1; min-width: 0; max-width: 760px; }
+  .margin-col { width: 260px; flex-shrink: 0; position: relative; }
+
+  .sess-head { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .sess-head .title { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+  .sess-head .title b { font-size: 15px; }
+  .sess-head .meta { color: var(--muted); font-size: 12.5px; }
+  .flag { font-size: 11px; background: #fef3c7; color: #92400e; padding: 1px 7px; border-radius: 10px; }
+  .flag.ctx { background: #e0f2fe; color: #075985; }
+  details.sys { margin-top: 8px; font-size: 12.5px; }
+  details.sys summary { cursor: pointer; color: var(--muted); }
+  details.sys pre { white-space: pre-wrap; opacity: .6; background: #fafafa; padding: 8px; border-radius: 6px; max-height: 320px; overflow: auto; }
+
+  .turn { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin-bottom: 26px; }
+  .turn.ctx { border-style: dashed; }
+  .turn-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fafafa; font-size: 12.5px; border-radius: 10px 10px 0 0; }
+  .turn-head b { font-size: 13px; }
+  .turn-head .mono { color: var(--muted); }
+  .turn-head .acts { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .turn-head button.nofail { border: 1px solid var(--line); background: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+  .turn-head button.nofail.on { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .label-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: #fcfcfd; font-size: 12px; }
+  .label-strip .lm { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 4px 1px 7px; }
+  .label-strip .lm .nm { font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .pf { display: inline-flex; gap: 2px; }
+  .pf button { border: 1px solid var(--line); background: #fff; width: 24px; height: 22px; border-radius: 4px; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0; }
+  .pf button.p.on { background: #dcfce7; border-color: var(--pass); color: var(--pass); }
+  .pf button.f.on { background: #fee2e2; border-color: var(--fail); color: var(--fail); }
+
+  .steps { padding: 10px 12px 6px; }
+  .step { border-left: 3px solid var(--line); padding: 6px 10px 6px 12px; margin-bottom: 10px; border-radius: 0 6px 6px 0; }
+  .step .who { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 3px; }
+  .step.user { border-color: var(--user); background: #eff6ff; } .step.user .who { color: var(--user); }
+  .step.assistant { border-color: var(--assistant); } .step.assistant .who { color: var(--assistant); }
+  .step.assistant.final { background: #ecfdf5; }
+  .step.assistant.intermediate { background: #f8fffb; }
+  .step.thinking { border-color: var(--thinking); background: #faf8ff; font-style: italic; color: #4c1d95; }
+  .step.thinking .who { color: var(--thinking); font-style: normal; }
+  .step.thinking.long .text { max-height: 70px; overflow: hidden; position: relative; }
+  .step.thinking.long.open .text { max-height: none; }
+  .step .more { font-size: 11px; color: var(--muted); border: 0; background: none; padding: 0; text-decoration: underline; }
+  .toolbox { border: 1px solid #fcd34d; border-left: 3px solid var(--tool); border-radius: 0 8px 8px 0; margin-bottom: 10px; background: #fffbeb; }
+  .toolbox .call { padding: 6px 10px 6px 12px; }
+  .toolbox .call .who { color: var(--tool); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .toolbox .call .fn { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; }
+  .toolbox .result { border-top: 1px dashed #fcd34d; padding: 6px 10px 6px 12px; background: #fff; border-radius: 0 0 8px 0; }
+  .toolbox .result .who { color: #92400e; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .toolbox .result .summary { font-size: 12px; color: var(--muted); margin-left: 8px; }
+  .toolbox .result.err .summary, .toolbox .result.err .who { color: var(--fail); }
+  pre.json { white-space: pre-wrap; word-break: break-word; margin: 4px 0 0; background: #f8fafc; padding: 6px 8px; border-radius: 5px; }
+  details.res summary { cursor: pointer; }
+  .text { white-space: pre-wrap; word-break: break-word; }
+  .text p { margin: 0 0 6px; }
+
+  .hl { background: var(--hl); border-radius: 2px; cursor: pointer; }
+  .hl.pending-highlight { background: var(--hl-pending); }
+  .hl.sugg { background: var(--sugg); border-bottom: 2px dashed var(--sugg-border); }
+  .hl.outline, .mnote.outline { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+  .mnote { position: absolute; left: 0; width: 100%; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #f59e0b; border-radius: 6px; padding: 7px 9px; font-size: 12.5px; }
+  .mnote.sugg { border-left-color: var(--sugg-border); background: #fbfaff; }
+  .mnote .tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--sugg-border); margin-bottom: 2px; }
+  .mnote .quote { color: var(--muted); font-style: italic; margin-bottom: 3px; }
+  .mnote .body { white-space: pre-wrap; }
+  .mnote .acts { margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .mnote .acts button { border: 1px solid var(--line); background: #fff; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; }
+  .mnote .acts button.accept { background: #dcfce7; border-color: #86efac; }
+  .mnote .acts button.reject { background: #fee2e2; border-color: #fca5a5; }
+  .mnote .src { color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+  #popover { position: absolute; display: none; z-index: 60; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.12); border-radius: 8px; padding: 8px; width: 380px; }
+  #popover textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; min-height: 54px; }
+  #popover .hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+  /* generic panels */
+  .page { max-width: 1080px; margin: 0 auto; padding: 18px 20px 120px; }
+  .page h2 { font-size: 16px; margin: 0 0 12px; }
+  .page h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 0 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #f3f4f6; color: var(--muted); }
+  .badge.final { background: #dcfce7; color: #166534; } .badge.candidate { background: #fef3c7; color: #92400e; } .badge.rejected { background: #fee2e2; color: #991b1b; }
+  .badge.pending { background: #ede9fe; color: #5b21b6; } .badge.accepted { background: #dcfce7; color: #166534; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 3px 10px; font-size: 13px; }
+  .kv .k { color: var(--muted); }
+  .list { margin: 4px 0 0; padding-left: 16px; font-size: 13px; }
+  .list li { margin-bottom: 3px; }
+  .tlink { font-family: ui-monospace, monospace; font-size: 12px; cursor: pointer; color: var(--user); text-decoration: underline dotted; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--panel); }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: middle; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fafafa; position: sticky; top: 46px; }
+  td.c, th.c { text-align: center; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; flex-wrap: wrap; }
+  .empty { color: var(--muted); font-size: 13px; padding: 20px 0; }
+  .inline-input { display: flex; gap: 6px; margin-top: 6px; }
+  .inline-input input { flex: 1; font: inherit; font-size: 12.5px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; }
+
+  /* spec drawer */
+  #spec { position: fixed; top: 46px; right: 0; bottom: 0; width: 460px; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -6px 0 24px rgba(0,0,0,.08); transform: translateX(100%); transition: transform .15s; z-index: 45; overflow-y: auto; padding: 14px 16px; font-size: 13px; }
+  #spec.open { transform: none; }
+  #spec pre { white-space: pre-wrap; font-size: 12.5px; }
+  #spec .rid { background: #fef3c7; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+
+  #toast { position: fixed; right: 18px; bottom: 18px; z-index: 100; background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 380px; }
+  #toast.show { opacity: 1; }
+  kbd { font-family: ui-monospace, monospace; font-size: 11px; background: #f3f4f6; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cartwheel HW4 review</h1>
+  <div class="tabs" id="tabs">
+    <button data-view="review" class="active">Review</button>
+    <button data-view="taxonomy">Taxonomy<span class="n" id="n-modes"></span></button>
+    <button data-view="labels">Labels</button>
+    <button data-view="suggestions">Suggestions<span class="n" id="n-sugg"></span></button>
+    <button data-view="progress">Progress</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="chip" id="chip-progress"></span>
+  <span class="chip" id="chip-lf">…</span>
+  <button class="ghost" id="spec-btn">SPEC.md</button>
+</header>
+
+<!-- ============ review ============ -->
+<section id="review-view" class="view active">
+  <aside id="sidebar">
+    <div class="filters">
+      <input id="f-search" placeholder="scenario id or trace prefix" />
+      <div class="row">
+        <select id="f-batch"><option value="">all batches</option></select>
+        <select id="f-role"><option value="">all roles</option><option>shopper</option><option>merchant</option><option>support</option></select>
+      </div>
+      <div class="row">
+        <select id="f-status"><option value="">any status</option><option value="unreviewed">unreviewed</option><option value="fail">has failure note</option><option value="nofail">no failure</option></select>
+        <select id="f-scope"><option value="sample">review set</option><option value="all">all sessions</option></select>
+      </div>
+      <div class="sub" id="f-count" style="color:var(--muted);font-size:12px"></div>
+    </div>
+    <ul id="sess-list"></ul>
+  </aside>
+  <div id="conv-wrap">
+    <div class="conv">
+      <div class="conv-body" id="conv-body"></div>
+      <div class="margin-col" id="margin-col"></div>
+    </div>
+  </div>
+</section>
+
+<section id="taxonomy-view" class="view"><div class="page" id="taxonomy-page"></div></section>
+<section id="labels-view" class="view"><div class="page" id="labels-page"></div></section>
+<section id="suggestions-view" class="view"><div class="page" id="suggestions-page"></div></section>
+<section id="progress-view" class="view"><div class="page" id="progress-page"></div></section>
+
+<div id="popover">
+  <textarea id="note-input" placeholder="Describe the first failure in your own words. What did the agent do, and what evidence shows it?"></textarea>
+  <div class="hint"><kbd>Enter</kbd> save · <kbd>Shift+Enter</kbd> newline · <kbd>Esc</kbd> cancel</div>
+</div>
+<aside id="spec"><button class="ghost" id="spec-close" style="float:right">close</button><pre id="spec-text">loading…</pre></aside>
+<div id="toast"></div>
+
+<script>
+/* ------------------------------------------------------------------ state */
+const S = {
+  sessions: [], turns: {}, manifest: {batches: []}, review: {},   // trace_id -> {batch...}
+  annotations: [], patterns: {modes: [], revisions: []}, suggestions: [], labels: {},
+  status: {}, spec: '', cur: null, view: 'review', pollSig: {},
+};
+const api = {
+  async get(p) { const r = await fetch(p); return r.json(); },
+  async post(p, b) { const r = await fetch(p, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)}); return r.json(); },
+};
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const now = () => new Date().toISOString();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clip = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
+const short = id => String(id || '').slice(0, 8);
+const pretty = v => { try { return JSON.stringify(v, null, 2); } catch (e) { return String(v); } };
+function md(s) {
+  // minimal markdown: bold, inline code, bullets, paragraphs. Keep it simple so highlights can span it.
+  let h = esc(s);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  return h;
+}
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2800); }
+
+/* ------------------------------------------------------------------ load */
+async function loadAll() {
+  const [tr, manifest, ann, pat, sugg, labels, status, spec] = await Promise.all([
+    api.get('/api/traces'), api.get('/api/manifest'), api.get('/api/annotations'), api.get('/api/patterns'),
+    api.get('/api/suggestions'), api.get('/api/labels'), api.get('/api/status'), api.get('/api/spec'),
+  ]);
+  S.sessions = tr.sessions || []; S.turns = tr.turns || {};
+  S.manifest = manifest || {batches: []}; S.review = reviewSet(S.manifest);
+  S.annotations = Array.isArray(ann) ? ann : (ann.annotations || []);
+  S.patterns = pat && pat.modes ? pat : {modes: [], revisions: []};
+  S.suggestions = Array.isArray(sugg) ? sugg : [];
+  S.labels = labels || {}; S.status = status || {}; S.spec = (spec && spec.text) || '';
+  S.pollSig = {sugg: JSON.stringify(S.suggestions), pat: JSON.stringify(S.patterns), man: JSON.stringify(S.manifest)};
+}
+function reviewSet(m) {
+  const out = {};
+  (m.batches || []).forEach(b => (b.items || []).forEach(i => { if (!out[i.trace_id]) out[i.trace_id] = {batch: b.batch, batch_id: b.id, method: b.method, reason: i.reason, fill: !!i.session_fill}; }));
+  return out;
+}
+async function saveAnnotations() {
+  try { localStorage.setItem('hw4_annotations_backup', JSON.stringify(S.annotations)); } catch (e) {}
+  await api.post('/api/annotations', {annotations: S.annotations});
+  renderChips(); renderSessList();
+}
+async function saveSuggestions() { await api.post('/api/suggestions', S.suggestions); renderChips(); }
+
+/* ------------------------------------------------------------------ helpers over state */
+const sessById = id => S.sessions.find(s => s.session_id === id);
+const annsFor = tid => S.annotations.filter(a => a.trace_id === tid);
+function traceStatus(tid) {
+  const a = annsFor(tid);
+  if (!a.length) return 'unreviewed';
+  return a.some(x => x.kind !== 'no_failure') ? 'fail' : 'nofail';
+}
+function sessionStatus(s) {
+  const st = s.turn_ids.map(traceStatus);
+  if (st.every(x => x === 'unreviewed')) return 'unreviewed';
+  if (st.some(x => x === 'unreviewed')) return 'partial';
+  return st.some(x => x === 'fail') ? 'fail' : 'nofail';
+}
+const finalModes = () => (S.patterns.modes || []).filter(m => m.status === 'final');
+const labelOf = (mode, tid) => (S.labels[mode] || {})[tid];
+function sessionsInScope() {
+  const scope = document.getElementById('f-scope').value;
+  if (scope === 'all') return S.sessions;
+  return S.sessions.filter(s => s.turn_ids.some(t => S.review[t]));
+}
+
+/* ------------------------------------------------------------------ sidebar */
+function renderSessList() {
+  const q = document.getElementById('f-search').value.trim().toLowerCase();
+  const fb = document.getElementById('f-batch').value, fr = document.getElementById('f-role').value, fs = document.getElementById('f-status').value;
+  const list = sessionsInScope().filter(s => {
+    if (fr && s.role !== fr) return false;
+    if (fb && !s.turn_ids.some(t => S.review[t] && S.review[t].batch_id === fb)) return false;
+    if (fs && sessionStatus(s) !== fs && !(fs === 'unreviewed' && sessionStatus(s) === 'partial')) return false;
+    if (q && !(String(s.scenario_id || '').toLowerCase().includes(q) || s.turn_ids.some(t => t.startsWith(q)))) return false;
+    return true;
+  });
+  S.visible = list;
+  const ul = document.getElementById('sess-list');
+  ul.innerHTML = list.map(s => {
+    const st = sessionStatus(s);
+    const b = [...new Set(s.turn_ids.map(t => S.review[t] && S.review[t].batch_id).filter(Boolean))].join(',');
+    return `<li data-sid="${s.session_id}" class="${S.cur === s.session_id ? 'cur' : ''}">
+      <span class="dot ${st}"></span>
+      <span><div>${esc(s.scenario_id)}</div><div class="sub">${esc(s.role)} · ${s.turn_ids.length} turn${s.turn_ids.length > 1 ? 's' : ''} · ${esc(s.tools.join(', ') || 'no tools')}</div></span>
+      <span class="b">${esc(b || 'ctx')}</span></li>`;
+  }).join('');
+  ul.querySelectorAll('li').forEach(li => li.onclick = () => openSession(li.dataset.sid));
+  const n = list.length, r = list.filter(s => sessionStatus(s) !== 'unreviewed').length;
+  document.getElementById('f-count').textContent = `${n} sessions · ${r} touched · ${S.review ? Object.keys(S.review).length : 0} traces in review set`;
+}
+function fillBatchFilter() {
+  const sel = document.getElementById('f-batch');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">all batches</option>' + (S.manifest.batches || []).map(b => `<option value="${esc(b.id)}">${esc(b.id)} (${b.items.length})</option>`).join('');
+  sel.value = cur;
+}
+
+/* ------------------------------------------------------------------ conversation */
+function openSession(sid, scrollToTrace) {
+  S.cur = sid; renderSessList(); renderConversation();
+  if (scrollToTrace) { const el = document.querySelector(`.turn[data-tid="${scrollToTrace}"]`); if (el) el.scrollIntoView({block: 'start'}); }
+  else document.getElementById('conv-wrap').scrollTop = 0;
+}
+function resultSummary(content) {
+  if (content && typeof content === 'object' && !Array.isArray(content)) {
+    const bits = [];
+    if ('ok' in content) bits.push('ok=' + content.ok);
+    if ('status' in content) bits.push('status=' + content.status);
+    if ('error' in content) bits.push('error=' + content.error);
+    if ('count' in content) bits.push('count=' + content.count);
+    if (Array.isArray(content.orders)) bits.push(content.orders.length + ' orders');
+    if (Array.isArray(content.results)) bits.push(content.results.length + ' results');
+    if ('ticket_id' in content) bits.push('ticket=' + content.ticket_id);
+    if ('refund_id' in content) bits.push('refund=' + content.refund_id);
+    if ('return_window_days' in content) bits.push('window=' + content.return_window_days + 'd');
+    if (content.order && content.order.status) bits.push('order.status=' + content.order.status + (content.order.refund_eligible !== undefined ? ' refund_eligible=' + content.order.refund_eligible : ''));
+    return bits.join(' · ');
+  }
+  return clip(String(content), 80);
+}
+function renderConversation() {
+  const body = document.getElementById('conv-body');
+  const s = sessById(S.cur);
+  if (!s) { body.innerHTML = '<div class="empty">Pick a session on the left. <kbd>j</kbd>/<kbd>k</kbd> move between sessions.</div>'; document.getElementById('margin-col').innerHTML = ''; return; }
+  const turns = s.turn_ids.map(t => S.turns[t]).filter(Boolean);
+  const flags = [];
+  if (turns.length > 1) flags.push(`${turns.length}-turn conversation`);
+  const nTools = turns.reduce((a, t) => a + t.tools.length, 0);
+  if (nTools === 0) flags.push('no tool calls'); if (nTools >= 4) flags.push(`${nTools} tool calls`);
+  const ctx = turns[0].system_context || {};
+  let html = `<div class="sess-head"><div class="title"><b>${esc(s.scenario_id)}</b>
+      <span class="meta">session ${esc(short(s.session_id))}</span>
+      <span class="flag ctx">role ${esc(s.role)}</span><span class="flag ctx">user ${esc(s.user_id)}</span><span class="flag ctx">store ${esc(ctx.store_id || 'none')}</span>
+      ${flags.map(f => `<span class="flag">${esc(f)}</span>`).join('')}
+      <span class="meta">tools: ${esc(s.tools.join(', ') || 'none')}</span></div>
+    <details class="sys"><summary>system prompt (identical across traces apart from the session context above)</summary><pre>${esc(s.system_prompt || turns[0].system_prompt || '(not captured)')}</pre></details></div>`;
+  turns.forEach((t, ti) => {
+    const rv = S.review[t.trace_id];
+    const st = traceStatus(t.trace_id);
+    const noFail = annsFor(t.trace_id).some(a => a.kind === 'no_failure');
+    html += `<div class="turn ${rv ? '' : 'ctx'}" data-tid="${t.trace_id}">
+      <div class="turn-head"><b>Turn ${ti + 1}</b><span class="mono">${esc(t.trace_id)}</span>
+        ${rv ? `<span class="flag">${esc(rv.batch_id)}${rv.fill ? ' (session fill)' : ''}</span>` : '<span class="flag">not in review set · context only</span>'}
+        ${t.langfuse_url ? `<a href="${esc(t.langfuse_url)}" target="_blank" rel="noopener" style="font-size:12px">open in Langfuse ↗</a>` : ''}
+        <span class="acts"><span class="meta" style="color:var(--muted)">${st === 'unreviewed' ? 'unreviewed' : st === 'fail' ? annsFor(t.trace_id).filter(a => a.kind !== 'no_failure').length + ' note(s)' : 'no failure'}</span>
+        <button class="nofail ${noFail ? 'on' : ''}" data-nofail="${t.trace_id}" title="Record that you reviewed this turn and found no failure">${noFail ? '✓ no failure observed' : 'no failure observed'}</button></span></div>`;
+    const fm = finalModes();
+    if (fm.length) {
+      html += `<div class="label-strip"><span style="color:var(--muted)">labels:</span>` + fm.map(m => {
+        const l = labelOf(m.name, t.trace_id);
+        return `<span class="lm"><span class="nm">${esc(m.name)}</span>${pfButtons(m.name, t.trace_id, l)}</span>`;
+      }).join('') + '</div>';
+    }
+    html += '<div class="steps">';
+    const steps = t.steps || [];
+    for (let i = 0; i < steps.length; i++) {
+      const st = steps[i];
+      const da = `data-tid="${t.trace_id}" data-step="${i}"`;
+      if (st.kind === 'user') html += `<div class="step user"><div class="who">User</div><div class="text annotatable" ${da}>${md(st.text)}</div></div>`;
+      else if (st.kind === 'thinking') {
+        const long = (st.text || '').length > 400;
+        html += `<div class="step thinking ${long ? 'long' : ''}"><div class="who">Thinking (model reasoning)</div><div class="text annotatable" ${da}>${st.redacted ? '(redacted by provider)' : md(st.text)}</div>${long ? '<button class="more" data-more>show all</button>' : ''}</div>`;
+      } else if (st.kind === 'assistant') html += `<div class="step assistant ${st.final ? 'final' : 'intermediate'}"><div class="who">Assistant${st.final ? ' · final reply' : ' · before tool call'}</div><div class="text annotatable" ${da}>${md(st.text)}</div></div>`;
+      else if (st.kind === 'tool_call') {
+        let box = `<div class="toolbox"><div class="call"><span class="who">Tool call</span> <span class="fn">${esc(st.name)}</span><pre class="json annotatable" ${da}>${esc(pretty(st.arguments))}</pre></div>`;
+        if (i + 1 < steps.length && steps[i + 1].kind === 'tool_result') {
+          const r = steps[i + 1]; i++;
+          const rd = `data-tid="${t.trace_id}" data-step="${i}"`;
+          const txt = pretty(r.content);
+          const err = r.content && typeof r.content === 'object' && (r.content.ok === false || r.content.error);
+          const long = txt.length > 700;
+          box += `<div class="result ${err ? 'err' : ''}">` + (long
+            ? `<details class="res"><summary><span class="who">Tool result</span><span class="summary">${esc(resultSummary(r.content))} · click to expand</span></summary><pre class="json annotatable" ${rd}>${esc(txt)}</pre></details>`
+            : `<span class="who">Tool result</span><span class="summary">${esc(resultSummary(r.content))}</span><pre class="json annotatable" ${rd}>${esc(txt)}</pre>`) + '</div>';
+        } else box += '<div class="result err"><span class="who">Tool result</span><span class="summary">missing</span></div>';
+        html += box + '</div>';
+      } else if (st.kind === 'tool_result') html += `<div class="toolbox"><div class="result"><span class="who">Tool result (orphan)</span><pre class="json annotatable" ${da}>${esc(pretty(st.content))}</pre></div></div>`;
+    }
+    html += '</div></div>';
+  });
+  body.innerHTML = html;
+  body.querySelectorAll('[data-nofail]').forEach(b => b.onclick = () => toggleNoFailure(b.dataset.nofail));
+  body.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const p = b.closest('.step'); p.classList.toggle('open'); b.textContent = p.classList.contains('open') ? 'show less' : 'show all'; layoutMargin(); });
+  body.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { applyHighlights(); layoutMargin(); }));
+  wirePf(body);
+  applyHighlights(); layoutMargin();
+}
+function pfButtons(mode, tid, l) {
+  const v = l ? l.label : null;
+  return `<span class="pf"><button class="p ${v === 0 ? 'on' : ''}" data-lab="${mode}|${tid}|0" title="Pass: failure absent">P</button><button class="f ${v === 1 ? 'on' : ''}" data-lab="${mode}|${tid}|1" title="Fail: failure present">F</button></span>`;
+}
+function wirePf(root) {
+  root.querySelectorAll('[data-lab]').forEach(b => b.onclick = async () => {
+    const [mode, tid, lab] = b.dataset.lab.split('|');
+    const note = (annsFor(tid).filter(a => a.kind !== 'no_failure').map(a => a.note).join(' | ')) || null;
+    const res = await api.post('/api/label', {trace_id: tid, mode, label: parseInt(lab, 10), note});
+    if (res.error) { toast('label failed: ' + res.error); return; }
+    S.labels[mode] = S.labels[mode] || {}; S.labels[mode][tid] = res.record;
+    toast(`${mode} = ${lab === '1' ? 'Fail' : 'Pass'} · Langfuse: ${res.langfuse}`);
+    if (S.view === 'labels') renderLabels(); else renderConversation();
+  });
+}
+
+/* ------------------------------------------------------------------ no-failure + annotations */
+async function toggleNoFailure(tid) {
+  const t = S.turns[tid]; const s = sessById(t.session_id);
+  const existing = S.annotations.find(a => a.trace_id === tid && a.kind === 'no_failure');
+  if (existing) S.annotations = S.annotations.filter(a => a !== existing);
+  else {
+    if (annsFor(tid).length && !confirm('This turn already has failure notes. Also record "no failure observed"?')) return;
+    S.annotations.push({id: uid(), trace_id: tid, session_id: t.session_id, scenario_id: s ? s.scenario_id : null, kind: 'no_failure', note: 'no failure observed', quote: null, step: null, ts: now(), source: 'human', batch: (S.review[tid] || {}).batch_id || null});
+  }
+  await saveAnnotations(); renderConversation();
+}
+let pending = null; // {span, tid, step, quote}
+document.getElementById('conv-body').addEventListener('mouseup', () => {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  const text = sel.toString().trim(); if (!text) return;
+  const node = sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode);
+  const anchor = node && node.closest ? node.closest('.annotatable') : null;
+  if (!anchor) return;
+  const range = sel.getRangeAt(0);
+  const span = document.createElement('span'); span.className = 'hl pending-highlight';
+  try { span.appendChild(range.extractContents()); range.insertNode(span); } catch (e) { return; }
+  pending = {span, tid: anchor.dataset.tid, step: parseInt(anchor.dataset.step, 10), quote: text};
+  sel.removeAllRanges();
+  const r = span.getBoundingClientRect(); const pop = document.getElementById('popover');
+  pop.style.display = 'block'; pop.style.left = Math.min(window.scrollX + r.left, window.innerWidth - 400) + 'px'; pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  const inp = document.getElementById('note-input'); inp.value = ''; inp.focus();
+});
+document.getElementById('note-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitAnnotation(); }
+  else if (e.key === 'Escape') cancelAnnotation();
+});
+document.addEventListener('mousedown', e => { const pop = document.getElementById('popover'); if (pop.style.display === 'block' && !pop.contains(e.target)) cancelAnnotation(); });
+function clearPending() { if (pending && pending.span.parentNode) { const p = pending.span.parentNode; while (pending.span.firstChild) p.insertBefore(pending.span.firstChild, pending.span); p.removeChild(pending.span); p.normalize(); } pending = null; document.getElementById('popover').style.display = 'none'; }
+function cancelAnnotation() { clearPending(); renderConversation(); }
+async function commitAnnotation() {
+  const note = document.getElementById('note-input').value.trim();
+  if (!pending || !note) { cancelAnnotation(); return; }
+  const t = S.turns[pending.tid]; const s = sessById(t.session_id);
+  S.annotations.push({id: uid(), trace_id: pending.tid, session_id: t.session_id, scenario_id: s ? s.scenario_id : null, kind: 'failure', step: pending.step, quote: pending.quote, note, ts: now(), source: 'human', batch: (S.review[pending.tid] || {}).batch_id || null});
+  // a failure note supersedes an earlier "no failure observed" on the same turn
+  S.annotations = S.annotations.filter(a => !(a.trace_id === pending.tid && a.kind === 'no_failure'));
+  clearPending(); await saveAnnotations(); renderConversation();
+}
+async function deleteAnnotation(id) { S.annotations = S.annotations.filter(a => a.id !== id); await saveAnnotations(); renderConversation(); }
+async function editAnnotation(id) {
+  const a = S.annotations.find(x => x.id === id); if (!a) return;
+  const note = prompt('Edit note', a.note); if (note === null) return;
+  a.history = a.history || []; a.history.push({ts: a.ts, note: a.note}); a.note = note.trim(); a.ts = now();
+  await saveAnnotations(); renderConversation();
+}
+
+/* ------------------------------------------------------------------ highlights */
+function wrapQuote(container, quote, cls, dataset) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
+  // map normalized (whitespace-stripped) index -> (node, offset)
+  const map = []; let norm = '';
+  nodes.forEach(node => { const t = node.nodeValue; for (let i = 0; i < t.length; i++) { if (/\s/.test(t[i])) continue; norm += t[i]; map.push([node, i]); } });
+  const q = String(quote).replace(/\s+/g, ''); if (!q) return null;
+  const at = norm.indexOf(q); if (at < 0) return null;
+  const [sn, so] = map[at], [en, eo] = map[at + q.length - 1];
+  const range = document.createRange(); range.setStart(sn, so); range.setEnd(en, eo + 1);
+  const span = document.createElement('span'); span.className = cls; Object.entries(dataset).forEach(([k, v]) => span.dataset[k] = v);
+  try { span.appendChild(range.extractContents()); range.insertNode(span); } catch (e) { return null; }
+  return span;
+}
+function itemsForSession() {
+  const s = sessById(S.cur); if (!s) return [];
+  const ids = new Set(s.turn_ids);
+  const anns = S.annotations.filter(a => ids.has(a.trace_id) && a.kind !== 'no_failure').map(a => ({...a, kind2: 'human'}));
+  const sugg = S.suggestions.filter(x => ids.has(x.trace_id) && (x.status || 'pending') === 'pending').map(x => ({...x, kind2: 'sugg'}));
+  return [...anns, ...sugg];
+}
+function applyHighlights() {
+  document.querySelectorAll('#conv-body .hl').forEach(h => { const p = h.parentNode; while (h.firstChild) p.insertBefore(h.firstChild, h); p.removeChild(h); p.normalize(); });
+  itemsForSession().forEach(it => {
+    if (!it.quote) return;
+    let el = it.step != null ? document.querySelector(`.annotatable[data-tid="${it.trace_id}"][data-step="${it.step}"]`) : null;
+    let span = el ? wrapQuote(el, it.quote, 'hl ' + (it.kind2 === 'sugg' ? 'sugg' : ''), {item: it.id}) : null;
+    if (!span) { const turn = document.querySelector(`.turn[data-tid="${it.trace_id}"] .steps`); if (turn) span = wrapQuote(turn, it.quote, 'hl ' + (it.kind2 === 'sugg' ? 'sugg' : ''), {item: it.id}); }
+  });
+}
+function layoutMargin() {
+  const col = document.getElementById('margin-col'); col.innerHTML = '';
+  const items = itemsForSession(); if (!items.length) return;
+  const colRect = col.getBoundingClientRect();
+  const withPos = items.map(it => {
+    const hl = document.querySelector(`.hl[data-item="${it.id}"]`);
+    const turn = document.querySelector(`.turn[data-tid="${it.trace_id}"]`);
+    const ref = hl || turn;
+    return {it, hl, top: ref ? ref.getBoundingClientRect().top - colRect.top : 0};
+  }).sort((a, b) => a.top - b.top);
+  let last = 0;
+  withPos.forEach(({it, hl, top}) => {
+    const d = document.createElement('div'); d.className = 'mnote ' + (it.kind2 === 'sugg' ? 'sugg' : 'human'); d.dataset.item = it.id;
+    let h = '';
+    if (it.kind2 === 'sugg') h += `<div class="tag">agent suggestion · ${esc(it.mode || '')}</div>`;
+    if (it.quote) h += `<div class="quote">“${esc(clip(it.quote, 90))}”</div>`;
+    h += `<div class="body">${esc(it.note || it.rationale || '')}</div>`;
+    if (it.kind2 === 'sugg') h += `<div class="acts"><button class="accept" data-acc="${it.id}">accept → note</button><button class="reject" data-rej="${it.id}">reject</button></div>`;
+    else h += `<div class="src">${esc(it.source === 'accepted_suggestion' ? 'from accepted suggestion' : 'human')} · ${esc((it.ts || '').slice(0, 16).replace('T', ' '))}</div><div class="acts"><button data-edit="${it.id}">edit</button><button data-del="${it.id}">delete</button></div>`;
+    d.innerHTML = h;
+    const y = Math.max(top, last); d.style.top = y + 'px'; col.appendChild(d); last = y + d.offsetHeight + 8;
+    if (hl) { d.onmouseenter = () => hl.classList.add('outline'); d.onmouseleave = () => hl.classList.remove('outline'); hl.onmouseenter = () => d.classList.add('outline'); hl.onmouseleave = () => d.classList.remove('outline'); }
+  });
+  col.querySelectorAll('[data-del]').forEach(b => b.onclick = () => deleteAnnotation(b.dataset.del));
+  col.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editAnnotation(b.dataset.edit));
+  col.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => acceptSuggestion(b.dataset.acc));
+  col.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => rejectSuggestion(b.dataset.rej));
+}
+
+/* ------------------------------------------------------------------ suggestions */
+async function acceptSuggestion(id, noteOverride) {
+  const sg = S.suggestions.find(x => x.id === id); if (!sg) return;
+  const note = noteOverride != null ? noteOverride : prompt('Accept as your annotation. Edit the note so it is in your own words:', sg.rationale || sg.note || '');
+  if (note === null) return;
+  const t = S.turns[sg.trace_id] || {}; const s = sessById(t.session_id);
+  S.annotations.push({id: uid(), trace_id: sg.trace_id, session_id: t.session_id, scenario_id: s ? s.scenario_id : sg.scenario_id, kind: 'failure', step: sg.step ?? null, quote: sg.quote || null, note: note.trim(), ts: now(), source: 'accepted_suggestion', suggestion_id: id, suggested_mode: sg.mode, batch: (S.review[sg.trace_id] || {}).batch_id || null});
+  S.annotations = S.annotations.filter(a => !(a.trace_id === sg.trace_id && a.kind === 'no_failure'));
+  sg.status = 'accepted'; sg.decided_ts = now();
+  await saveAnnotations(); await saveSuggestions(); rerender();
+}
+async function rejectSuggestion(id, reasonOverride) {
+  const sg = S.suggestions.find(x => x.id === id); if (!sg) return;
+  const reason = reasonOverride != null ? reasonOverride : prompt('Why is this not an instance? (the boundary that excludes it)', '');
+  if (reason === null) return;
+  sg.status = 'rejected'; sg.decided_ts = now(); sg.reviewer_note = reason.trim();
+  await saveSuggestions(); rerender();
+}
+function renderSuggestions() {
+  const page = document.getElementById('suggestions-page');
+  const pend = S.suggestions.filter(x => (x.status || 'pending') === 'pending');
+  const done = S.suggestions.filter(x => (x.status || 'pending') !== 'pending');
+  let h = `<h2>Agent suggestions <span class="badge pending">${pend.length} pending</span> <span class="badge">${done.length} decided</span></h2>
+    <p style="color:var(--muted);font-size:13px">Suggestions come from the coding agent's searches (similarity, filters, model reads). They are retrieval signals, not labels. Open the trace, read it, then accept (it becomes <em>your</em> annotation, in your words) or reject (record the boundary that excludes it).</p>`;
+  if (!pend.length) h += '<div class="empty">No pending suggestions.</div>';
+  const byMode = {}; pend.forEach(x => (byMode[x.mode || '(no mode)'] = byMode[x.mode || '(no mode)'] || []).push(x));
+  Object.entries(byMode).forEach(([mode, items]) => {
+    h += `<h3>${esc(mode)} · ${items.length}</h3>`;
+    items.forEach(x => {
+      const t = S.turns[x.trace_id] || {}; const inSet = !!S.review[x.trace_id];
+      h += `<div class="card" id="sg-${x.id}"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="tlink" data-go="${x.trace_id}">${esc(t.scenario_id || x.scenario_id || '')} · ${esc(short(x.trace_id))}</span>
+        <span class="badge">${esc(t.role || '')}</span>${inSet ? '' : '<span class="badge candidate">not yet in review set</span>'}<span class="badge">${esc(x.signal || x.method || 'search')}</span></div>
+        ${x.quote ? `<div class="quote" style="color:var(--muted);font-style:italic;margin:4px 0">“${esc(clip(x.quote, 240))}”</div>` : ''}
+        <div style="font-size:13px">${esc(x.rationale || x.note || '')}</div>
+        <div class="inline-input"><input id="sgn-${x.id}" placeholder="your note (accept) or the excluding boundary (reject)" /><button class="ghost" data-acc2="${x.id}">accept → note</button><button class="ghost" data-rej2="${x.id}">reject</button></div></div>`;
+    });
+  });
+  if (done.length) {
+    h += `<h3>Decided</h3><table><tr><th>mode</th><th>trace</th><th>decision</th><th>quote</th><th>reviewer note</th></tr>` + done.sort((a, b) => (b.decided_ts || '').localeCompare(a.decided_ts || '')).map(x => {
+      const t = S.turns[x.trace_id] || {};
+      return `<tr><td class="mono">${esc(x.mode)}</td><td><span class="tlink" data-go="${x.trace_id}">${esc(t.scenario_id || '')} ${esc(short(x.trace_id))}</span></td><td><span class="badge ${x.status}">${esc(x.status)}</span></td><td style="color:var(--muted);font-style:italic">${esc(clip(x.quote, 100))}</td><td>${esc(x.reviewer_note || '')}</td></tr>`;
+    }).join('') + '</table>';
+  }
+  page.innerHTML = h;
+  page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
+  page.querySelectorAll('[data-acc2]').forEach(b => b.onclick = () => { const v = document.getElementById('sgn-' + b.dataset.acc2).value.trim(); if (!v) { toast('Write the note in your own words first.'); return; } acceptSuggestion(b.dataset.acc2, v); });
+  page.querySelectorAll('[data-rej2]').forEach(b => b.onclick = () => { const v = document.getElementById('sgn-' + b.dataset.rej2).value.trim(); if (!v) { toast('Record the boundary that excludes it first.'); return; } rejectSuggestion(b.dataset.rej2, v); });
+}
+
+/* ------------------------------------------------------------------ taxonomy */
+function annLink(a) { const t = S.turns[a.trace_id] || {}; return `<span class="tlink" data-go="${a.trace_id}">${esc(t.scenario_id || a.scenario_id || '')} ${esc(short(a.trace_id))}</span>`; }
+function renderTaxonomy() {
+  const page = document.getElementById('taxonomy-page');
+  const modes = S.patterns.modes || [];
+  let h = `<h2>Taxonomy <span class="badge final">${modes.filter(m => m.status === 'final').length} final</span> <span class="badge candidate">${modes.filter(m => m.status === 'candidate').length} candidate</span> <span class="badge rejected">${modes.filter(m => m.status === 'rejected').length} rejected</span></h2>
+    <p style="color:var(--muted);font-size:13px">Modes are proposed by the coding agent from your open codes and edited in <code>analysis/state/patterns.json</code>. Every supporting annotation below is one of yours; click it to re-read the trace before accepting a grouping.</p>`;
+  if (!modes.length) h += '<div class="empty">No modes yet. Keep open coding; grouping starts after a handful of notes.</div>';
+  const byId = Object.fromEntries(S.annotations.map(a => [a.id, a]));
+  modes.forEach(m => {
+    const origin = (m.origin_annotation_ids || []).map(id => byId[id]).filter(Boolean);
+    const lab = S.labels[m.name] || {}; const nF = Object.values(lab).filter(r => r.label === 1).length, nP = Object.values(lab).filter(r => r.label === 0).length;
+    h += `<div class="card"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><b class="mono" style="font-size:14px">${esc(m.name)}</b><span class="badge ${m.status}">${esc(m.status)}</span>
+      ${m.requirement_source ? `<span class="badge">${esc(m.requirement_source)}</span>` : ''}${m.evaluator_type ? `<span class="badge">${esc(m.evaluator_type)}</span>` : ''}${m.discovered_in_batch ? `<span class="badge">found in batch ${esc(m.discovered_in_batch)}</span>` : ''}
+      <span class="badge">labels: ${nF} fail / ${nP} pass</span></div>
+      <div class="kv" style="margin-top:8px">
+        <span class="k">definition</span><span>${esc(m.definition || '')}</span>
+        ${m.boundary ? `<span class="k">boundary</span><span>${esc(m.boundary)}</span>` : ''}
+        ${m.nearest_mode ? `<span class="k">nearest mode</span><span class="mono">${esc(m.nearest_mode)}</span>` : ''}
+        ${m.product_change ? `<span class="k">likely product change</span><span>${esc(m.product_change)}</span>` : ''}
+        ${m.spec_revision ? `<span class="k">spec revision</span><span>${esc(m.spec_revision)}</span>` : ''}
+        <span class="k">positives (${(m.positive_trace_ids || []).length})</span><span>${(m.positive_trace_ids || []).map(t => `<span class="tlink" data-go="${t}">${esc((S.turns[t] || {}).scenario_id || '')} ${esc(short(t))}</span>`).join(' · ') || '—'}</span>
+        <span class="k">close negatives (${(m.close_negative_trace_ids || []).length})</span><span>${(m.close_negative_trace_ids || []).map(t => `<span class="tlink" data-go="${t}">${esc((S.turns[t] || {}).scenario_id || '')} ${esc(short(t))}</span>`).join(' · ') || '—'}</span>
+        <span class="k">origin annotations (${origin.length})</span><span><ul class="list">${origin.map(a => `<li>${annLink(a)} — <i style="color:var(--muted)">“${esc(clip(a.quote, 70))}”</i> ${esc(a.note)}</li>`).join('') || '—'}</ul></span>
+        ${(m.history || []).length ? `<span class="k">history</span><span><ul class="list">${m.history.map(x => `<li><span style="color:var(--muted)">${esc((x.ts || '').slice(0, 10))}</span> ${esc(x.change)}</li>`).join('')}</ul></span>` : ''}
+      </div></div>`;
+  });
+  if ((S.patterns.revisions || []).length) {
+    h += '<h3>Taxonomy revisions</h3>' + S.patterns.revisions.map(r => `<div class="card"><b>${esc(r.title || r.type || 'revision')}</b> <span style="color:var(--muted);font-size:12px">${esc((r.ts || '').slice(0, 10))}</span><div style="font-size:13px;margin-top:4px">${esc(r.description || '')}</div></div>`).join('');
+  }
+  // unassigned open codes
+  const assigned = new Set(modes.flatMap(m => m.origin_annotation_ids || []));
+  const open = S.annotations.filter(a => a.kind !== 'no_failure' && !assigned.has(a.id));
+  h += `<h3>Open codes not yet grouped (${open.length})</h3>` + (open.length ? `<ul class="list">${open.map(a => `<li>${annLink(a)} — <i style="color:var(--muted)">“${esc(clip(a.quote, 70))}”</i> ${esc(a.note)}</li>`).join('')}</ul>` : '<div class="empty">none</div>');
+  page.innerHTML = h;
+  page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
+}
+
+/* ------------------------------------------------------------------ labels grid */
+function renderLabels() {
+  const page = document.getElementById('labels-page');
+  const includeCand = page.dataset.cand === '1', onlyMissing = page.dataset.missing === '1';
+  const modes = (S.patterns.modes || []).filter(m => m.status === 'final' || (includeCand && m.status === 'candidate'));
+  const rows = Object.keys(S.review).map(t => S.turns[t]).filter(Boolean).sort((a, b) => String(a.scenario_id).localeCompare(String(b.scenario_id)) || String(a.timestamp).localeCompare(String(b.timestamp)));
+  let h = `<h2>Structured labels</h2><div class="toolbar"><span>${rows.length} reviewed-set traces × ${modes.length} modes</span>
+    <label><input type="checkbox" id="lb-cand" ${includeCand ? 'checked' : ''}/> include candidate modes</label>
+    <label><input type="checkbox" id="lb-miss" ${onlyMissing ? 'checked' : ''}/> only rows with missing cells</label>
+    <span style="color:var(--muted)">P = failure absent (0), F = failure present (1). Each click writes a Langfuse score and a line in analysis/state/labels/&lt;mode&gt;.jsonl.</span></div>`;
+  if (!modes.length) h += '<div class="empty">No final modes yet. Mark modes <code>"status": "final"</code> in patterns.json when the taxonomy stabilizes.</div>';
+  else {
+    h += `<table><tr><th>trace</th><th>role</th><th>batch</th><th>open code</th>${modes.map(m => `<th class="c mono">${esc(m.name)}</th>`).join('')}</tr>`;
+    rows.forEach(t => {
+      const cells = modes.map(m => labelOf(m.name, t.trace_id));
+      if (onlyMissing && cells.every(Boolean)) return;
+      const notes = annsFor(t.trace_id);
+      const code = notes.length ? (notes.every(a => a.kind === 'no_failure') ? '<span style="color:var(--pass)">no failure observed</span>' : esc(clip(notes.filter(a => a.kind !== 'no_failure').map(a => a.note).join(' | '), 110))) : '<span style="color:var(--muted)">unreviewed</span>';
+      h += `<tr><td><span class="tlink" data-go="${t.trace_id}">${esc(t.scenario_id)} ${esc(short(t.trace_id))}</span></td><td>${esc(t.role)}</td><td style="font-size:11.5px;color:var(--muted)">${esc((S.review[t.trace_id] || {}).batch_id || '')}</td><td style="font-size:12.5px;max-width:380px">${code}</td>` +
+        modes.map((m, i) => `<td class="c">${pfButtons(m.name, t.trace_id, cells[i])}</td>`).join('') + '</tr>';
+    });
+    h += '</table>';
+  }
+  page.innerHTML = h;
+  page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
+  const c = document.getElementById('lb-cand'); if (c) c.onchange = () => { page.dataset.cand = c.checked ? '1' : '0'; renderLabels(); };
+  const mm = document.getElementById('lb-miss'); if (mm) mm.onchange = () => { page.dataset.missing = mm.checked ? '1' : '0'; renderLabels(); };
+  wirePf(page);
+}
+
+/* ------------------------------------------------------------------ progress */
+async function renderProgress() {
+  const page = document.getElementById('progress-page');
+  const p = await api.get('/api/progress');
+  let h = `<h2>Progress</h2><div class="card"><div class="kv">
+    <span class="k">review set</span><span>${p.review_set_size} distinct traces (handout minimum 100)</span>
+    <span class="k">reviewed</span><span>${p.reviewed} of ${p.review_set_size} have a note or “no failure observed”</span>
+    <span class="k">annotations</span><span>${p.annotations}</span>
+    <span class="k">reviewed outside sample</span><span>${p.reviewed_outside_sample.length ? p.reviewed_outside_sample.map(t => `<span class="tlink" data-go="${t}">${esc(short(t))}</span>`).join(' ') : 'none'}</span>
+    <span class="k">suggestions</span><span>${p.suggestions_pending} pending of ${p.suggestions_total}</span>
+    <span class="k">candidate modes</span><span>${p.candidate_modes.map(esc).join(', ') || 'none'}</span></div></div>`;
+  h += '<h3>Batches</h3><table><tr><th>batch</th><th>method</th><th class="c">size</th><th class="c">reviewed</th><th class="c">with failure note</th></tr>' + p.batches.map(b => `<tr><td>${esc(b.id)}</td><td>${esc(b.method)}</td><td class="c">${b.size}</td><td class="c">${b.reviewed}</td><td class="c">${b.with_failure}</td></tr>`).join('') + '</table>';
+  if (!p.batches.length) h += '<div class="empty">No batches yet. Run <code>uv run python -m analysis.review_app.sample …</code>.</div>';
+  h += '<h3>Final modes · sample fractions (not prevalence)</h3>';
+  if (p.final_modes.length) h += '<table><tr><th>mode</th><th class="c">fail</th><th class="c">pass</th><th class="c">missing</th><th class="c">fail fraction</th><th class="c">found in batch</th></tr>' + p.final_modes.map(m => `<tr><td class="mono">${esc(m.mode)}</td><td class="c">${m.fail}</td><td class="c">${m.pass}</td><td class="c" style="${m.missing ? 'color:var(--fail)' : ''}">${m.missing}</td><td class="c">${m.fail_fraction ?? '—'}</td><td class="c">${esc(m.discovered_in_batch ?? '')}</td></tr>`).join('') + '</table>';
+  else h += '<div class="empty">no final modes yet</div>';
+  page.innerHTML = h;
+  page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
+}
+
+/* ------------------------------------------------------------------ nav + misc */
+function gotoTrace(tid) {
+  const t = S.turns[tid]; if (!t) { toast('trace not in cache: ' + short(tid)); return; }
+  document.getElementById('f-scope').value = 'all';
+  switchView('review'); openSession(t.session_id, tid);
+}
+function switchView(name) {
+  S.view = name;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === name + '-view'));
+  if (name === 'taxonomy') renderTaxonomy(); if (name === 'labels') renderLabels(); if (name === 'suggestions') renderSuggestions(); if (name === 'progress') renderProgress();
+  if (name === 'review') { renderSessList(); renderConversation(); }
+}
+function rerender() { renderChips(); switchView(S.view); }
+function renderChips() {
+  const lf = document.getElementById('chip-lf');
+  lf.textContent = S.status.langfuse_configured ? 'Langfuse: scores on' : 'Langfuse: offline (labels mirrored locally only)';
+  lf.className = 'chip ' + (S.status.langfuse_configured ? 'on' : 'off');
+  const ids = Object.keys(S.review); const done = ids.filter(t => traceStatus(t) !== 'unreviewed').length;
+  document.getElementById('chip-progress').textContent = `${done}/${ids.length} reviewed`;
+  document.getElementById('n-modes').textContent = finalModes().length ? finalModes().length : '';
+  const np = S.suggestions.filter(x => (x.status || 'pending') === 'pending').length;
+  document.getElementById('n-sugg').textContent = np ? np : '';
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => switchView(b.dataset.view));
+['f-search', 'f-batch', 'f-role', 'f-status', 'f-scope'].forEach(id => document.getElementById(id).addEventListener('input', renderSessList));
+document.addEventListener('keydown', e => {
+  if (S.view !== 'review' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey) return;
+  const list = S.visible || []; const i = list.findIndex(s => s.session_id === S.cur);
+  if (e.key === 'j' && i < list.length - 1) openSession(list[i + 1].session_id);
+  if (e.key === 'k' && i > 0) openSession(list[i - 1].session_id);
+  if (e.key === 'j' && i === -1 && list.length) openSession(list[0].session_id);
+});
+document.getElementById('spec-btn').onclick = () => document.getElementById('spec').classList.toggle('open');
+document.getElementById('spec-close').onclick = () => document.getElementById('spec').classList.remove('open');
+window.addEventListener('resize', layoutMargin);
+
+async function poll() {
+  try {
+    const [sugg, pat, man] = await Promise.all([api.get('/api/suggestions'), api.get('/api/patterns'), api.get('/api/manifest')]);
+    const sig = {sugg: JSON.stringify(sugg), pat: JSON.stringify(pat), man: JSON.stringify(man)};
+    let changed = false;
+    if (sig.sugg !== S.pollSig.sugg) { const before = S.suggestions.filter(x => (x.status || 'pending') === 'pending').length; S.suggestions = sugg; const after = S.suggestions.filter(x => (x.status || 'pending') === 'pending').length; if (after > before) toast(`${after - before} new agent suggestion(s) to review`); changed = true; }
+    if (sig.pat !== S.pollSig.pat) { S.patterns = pat; toast('taxonomy updated'); changed = true; }
+    if (sig.man !== S.pollSig.man) { const n0 = Object.keys(S.review).length; S.manifest = man; S.review = reviewSet(man); fillBatchFilter(); toast(`review set updated: ${Object.keys(S.review).length - n0} new traces`); changed = true; }
+    S.pollSig = sig;
+    if (changed) rerender();
+  } catch (e) {}
+  setTimeout(poll, 3000);
+}
+
+(async function init() {
+  await loadAll();
+  const specEl = document.getElementById('spec-text');
+  specEl.innerHTML = esc(S.spec).replace(/\b([A-Z]{3,8}-\d+)\b/g, '<span class="rid">$1</span>');
+  fillBatchFilter(); renderChips(); renderSessList(); renderConversation();
+  if (S.status.cache && S.status.cache.error) toast(S.status.cache.error);
+  setTimeout(poll, 3000);
+})();
+</script>
+</body>
+</html>

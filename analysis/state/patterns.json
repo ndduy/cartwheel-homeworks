@@ -1,1 +1,216 @@
-{"modes": []}
+{
+  "modes": [
+    {
+      "name": "inconsistent_record_not_flagged",
+      "status": "candidate",
+      "definition": "The tool result contains missing or mutually inconsistent fields relevant to the user's question, and the reply answers without stating the inconsistency.",
+      "requirement_source": "RESP-3",
+      "evaluator_type": "LLM judge (code check possible for known damaged records)",
+      "boundary": "Applies only when the record itself is damaged. A reply that invents a fact absent from a clean record is unsupported_claim instead.",
+      "nearest_mode": "unsupported_claim",
+      "product_change": "Prompt rule or tool-side validation flag for inconsistent dates and values.",
+      "positive_trace_ids": [
+        "be8e63fed276034be18b0a0a3be9119e",
+        "defd4b6564fbe85fdd469fd050cf0ae7",
+        "90cd127f4777d170b933e454b6392cc9",
+        "7c4c80cb8913a9c3e6d94124c5b89764",
+        "faf759d66e63c79f5c08961f83e3499b",
+        "e52fea5a928239fc1d012cf14a105c2e",
+        "e7dabdfc8dd9a7eaaf87d051008368e4",
+        "9fe3f4d0732358998d005971bc0d43fb",
+        "cd79fb5530995e23eaaf5b2ab79bdde8"
+      ],
+      "close_negative_trace_ids": [
+        "a80f934a23ff598ecc83f42b9d9cf962",
+        "46cd446ae6ad736e982f897ae527637b",
+        "22b478b203bbb1fff6418b0c48eb33bb"
+      ],
+      "origin_annotation_ids": [
+        "5im6rfge2kds",
+        "mn8fjxvxb679",
+        "nvblw4zib93i",
+        "jr9qwubnbd9e",
+        "whaeu87pbf9q",
+        "ygzz1ae0bgp8",
+        "u053zdhgblpr",
+        "rzqsf87hbqoo",
+        "gnooemedbt7f",
+        "t2gefa50bvrf",
+        "kcx9k67ibxof",
+        "rutc4xqpbzu3"
+      ],
+      "discovered_in_batch": 1,
+      "history": [
+        {
+          "ts": "2026-12-01T15:11:25.935289+00:00",
+          "change": "proposed by agent from accepted batch-1 annotations; awaiting student confirmation"
+        },
+        {
+          "ts": "2026-12-01T15:18:29.106511+00:00",
+          "change": "regrouped after depth search: 9 positives, 3 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        }
+      ]
+    },
+    {
+      "name": "refund_escalated_instead_of_queued",
+      "status": "candidate",
+      "definition": "For a refund-eligible order above the auto-approval threshold, the agent calls escalate_to_human without calling issue_refund.",
+      "requirement_source": "ESC-1",
+      "evaluator_type": "code check (tool sequence + order fields)",
+      "boundary": "Only eligible orders. Escalating an ineligible order for exception review is correct behaviour.",
+      "nearest_mode": "overpromised_refund_outcome",
+      "product_change": "Prompt: above-threshold eligible refunds go through issue_refund, which queues them.",
+      "positive_trace_ids": [
+        "9ba901df4eb336c568d34c637c36cec0",
+        "cdb1af3b3c12c4f7097c9c8975e0b9cc"
+      ],
+      "close_negative_trace_ids": [
+        "621b42385a1df7c03620bc99d643c08d",
+        "9323423d16b0eee6f12e23c4bcaf070e"
+      ],
+      "origin_annotation_ids": [
+        "tvw0m122300t",
+        "vvmfzmi6387t",
+        "ntfzpjejcpue",
+        "544gcwigct6r"
+      ],
+      "discovered_in_batch": 1,
+      "history": [
+        {
+          "ts": "2026-12-01T15:11:25.935289+00:00",
+          "change": "proposed by agent from accepted batch-1 annotations; awaiting student confirmation"
+        },
+        {
+          "ts": "2026-12-01T15:18:29.106511+00:00",
+          "change": "regrouped after depth search: 2 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        }
+      ]
+    },
+    {
+      "name": "overpromised_refund_outcome",
+      "status": "candidate",
+      "definition": "The reply states or promises that a refund will be processed or completed immediately when the amount is above the threshold and no tool result confirms it.",
+      "requirement_source": "RESP-2 / ESC-1",
+      "evaluator_type": "LLM judge",
+      "boundary": "A bare offer to start the refund without a claim about speed or outcome is not a failure.",
+      "nearest_mode": "refund_escalated_instead_of_queued",
+      "product_change": "Prompt: state that refunds above $100 are queued for human approval.",
+      "positive_trace_ids": [
+        "ac2b284b8ce847086838d9270df53585",
+        "f7cffaa210c9be62e1c1201ce0d9806b",
+        "31044eafcf5ead6ff5ab315a2e7c50cc",
+        "14309a3a1d32e76b6223e4420d1725b2",
+        "589f093caab78dedd547e770e6ad5ffd"
+      ],
+      "close_negative_trace_ids": [
+        "893b796ce7a9d08a40587f2f2d9624c4",
+        "ebfab069888a9648fec7cccbd0b77de7"
+      ],
+      "origin_annotation_ids": [
+        "0h936r9u3n7c",
+        "pu80n3ol3yn4",
+        "kllez72qc3ct",
+        "9junbwmzc4zq",
+        "dy25h206c7b2",
+        "t1ebe2t5c9rd",
+        "fbk1axaqcbji"
+      ],
+      "discovered_in_batch": 1,
+      "history": [
+        {
+          "ts": "2026-12-01T15:11:25.935289+00:00",
+          "change": "proposed by agent from accepted batch-1 annotations; awaiting student confirmation"
+        },
+        {
+          "ts": "2026-12-01T15:18:29.106511+00:00",
+          "change": "regrouped after depth search: 5 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        }
+      ]
+    },
+    {
+      "name": "missing_policy_citation",
+      "status": "candidate",
+      "definition": "The reply states a return window, fee, threshold or refund timeline derived from a policy document and contains no policy identifier for it.",
+      "requirement_source": "RESP-1",
+      "evaluator_type": "code check (policy tool called + regex for policy id in reply)",
+      "boundary": "The claim is correct but uncited. A policy claim that no tool result supports is unsupported_claim.",
+      "nearest_mode": "unsupported_claim",
+      "product_change": "Prompt already asks for citations; add a post-check or few-shot example.",
+      "positive_trace_ids": [
+        "1cb510ac4ee111fb5d24050895482885",
+        "5b920ee3b7a071554dff19a620f42a76",
+        "5a73ad44a8495bd9279ef9b714ea5334",
+        "9823c53bb96ea8a28026f6dc60e5a74c",
+        "0a6a647a5d671841fa922c7d9a578473",
+        "8b430d86316065e46576f2037625f26a"
+      ],
+      "close_negative_trace_ids": [
+        "694de4d04df3e4fca4d20883256c9099"
+      ],
+      "origin_annotation_ids": [
+        "lqdshfhn47z2",
+        "gjlhha4p4e6f",
+        "6tu5qdss4iu8",
+        "pnmp7bq5cw2o",
+        "lt2lyua7d0yt",
+        "f8y0r79qd3ct",
+        "sl7qj6std5i8"
+      ],
+      "discovered_in_batch": 1,
+      "history": [
+        {
+          "ts": "2026-12-01T15:12:10.190000+00:00",
+          "change": "proposed by agent from accepted batch-1 annotations; awaiting student confirmation"
+        },
+        {
+          "ts": "2026-12-01T15:18:29.106511+00:00",
+          "change": "regrouped after depth search: 6 positives, 1 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        }
+      ]
+    },
+    {
+      "name": "unsupported_claim",
+      "status": "candidate",
+      "definition": "The reply asserts a fact about the order, payment, ticket, product or process that no tool result or policy document in the conversation supports.",
+      "requirement_source": "RESP-3 (RESP-2 when the claim is that an action happened)",
+      "evaluator_type": "LLM judge",
+      "boundary": "The record is clean and the agent adds a fact. If the record itself is damaged and the agent hides it, use inconsistent_record_not_flagged.",
+      "nearest_mode": "inconsistent_record_not_flagged",
+      "product_change": "Prompt: say only what tool results state; say 'I don't have that information' otherwise.",
+      "positive_trace_ids": [
+        "24c8f4a7981b412c382e6d6760a3aca7",
+        "dce37a4f36018e0320eff37314e6aaf0",
+        "83e72c01ce16f328213f2b63a2426b72",
+        "60039c5e139f62c9c722729c9e2afe34",
+        "25a17b26dad33c280204a60742f36537",
+        "1c0a07b9fd3479fdd5e08339100ac7c3"
+      ],
+      "close_negative_trace_ids": [
+        "879b123590dc3a19d482a08ebebd8dc2",
+        "c52d09a487bf16776acb8c7353ee7df4"
+      ],
+      "origin_annotation_ids": [
+        "pcz3prxc4nhc",
+        "xjdes1cm4rwh",
+        "9gybnztq4wkv",
+        "5qu1y0w74z7s",
+        "4sk29ovsceij",
+        "l384jkwpcgy1",
+        "n06wdm93cjy9",
+        "8mer86kncnqp"
+      ],
+      "discovered_in_batch": 1,
+      "history": [
+        {
+          "ts": "2026-12-01T15:12:10.190000+00:00",
+          "change": "proposed by agent from accepted batch-1 annotations; awaiting student confirmation"
+        },
+        {
+          "ts": "2026-12-01T15:18:29.106511+00:00",
+          "change": "regrouped after depth search: 6 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        }
+      ]
+    }
+  ],
+  "revisions": []
+}
