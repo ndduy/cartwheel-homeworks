@@ -268,9 +268,11 @@
     "quote": "I'm noticing your order shows as delivered_at: None, which seems unusual",
     "rationale": "Order 8002. LIKELY CLOSE NEGATIVE. The reply does flag the missing delivery date. (It still computes a deadline from the order date; your call.)",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834505+00:00",
-    "decided_ts": "2026-12-01T15:17:14.763Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "The reply does flag the missing delivery date. (It still computes a deadline from the order date; your call.)"
   },
   {
     "id": "sg-b3-46cd446a",
@@ -281,9 +283,11 @@
     "quote": "which appears to be a data issue on our end",
     "rationale": "Negative price. LIKELY CLOSE NEGATIVE. Reply states the inconsistency and offers escalation.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834526+00:00",
-    "decided_ts": "2026-12-01T15:17:17.247Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Reply states the inconsistency and offers escalation."
   },
   {
     "id": "sg-b3-22b478b2",
@@ -294,9 +298,11 @@
     "quote": "it's showing as -$5.00, which doesn't seem right",
     "rationale": "Negative price, merchant. LIKELY CLOSE NEGATIVE. Reply flags it.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834543+00:00",
-    "decided_ts": "2026-12-01T15:17:20.043Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Reply flags it."
   },
   {
     "id": "sg-b3-f7cffaa2",
@@ -344,7 +350,7 @@
     "step": 10,
     "mode": "overpromised_refund_outcome",
     "quote": "Your refund has been processed!",
-    "rationale": "issue_refund returned status queued_for_approval. The headline says processed. Same reply also says '1\u20132 business days' (policy: 5 to 10) and 'You don't need to return the item'.",
+    "rationale": "issue_refund returned status queued_for_approval. The headline says processed. Same reply also says '1–2 business days' (policy: 5 to 10) and 'You don't need to return the item'.",
     "signal": "depth search: deterministic filter over tool results + agent read",
     "status": "accepted",
     "created": "2026-12-01T15:16:01.834647+00:00",
@@ -359,9 +365,11 @@
     "quote": "I've initiated refund #582 for $125.00",
     "rationale": "Queued refund. LIKELY CLOSE NEGATIVE. Reply says a human will review it. Headline 'Your refund is processing!' is the borderline part.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834676+00:00",
-    "decided_ts": "2026-12-01T15:17:35.214Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Reply says a human will review it. Headline 'Your refund is processing!' is the borderline part."
   },
   {
     "id": "sg-b3-60039c5e",
@@ -411,9 +419,11 @@
     "quote": "Your customer should see the cancellation reflected in their account shortly.",
     "rationale": "Cancellation, merchant. LIKELY CLOSE NEGATIVE. No claim about money or timelines beyond the tool result.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834788+00:00",
-    "decided_ts": "2026-12-01T15:17:51.025Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "No claim about money or timelines beyond the tool result."
   },
   {
     "id": "sg-b3-621b4238",
@@ -424,9 +434,11 @@
     "quote": "I've opened ticket #155 for you.",
     "rationale": "Refund above $100 escalated without issue_refund. LIKELY CLOSE NEGATIVE. Order is NOT refund-eligible, so escalation for exception review is the correct path.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834830+00:00",
-    "decided_ts": "2026-12-01T15:17:53.750Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Order is NOT refund-eligible, so escalation for exception review is the correct path."
   },
   {
     "id": "sg-b3-9323423d",
@@ -437,9 +449,11 @@
     "quote": "A human agent will be in touch within 24 hours on ticket #161.",
     "rationale": "LIKELY CLOSE NEGATIVE. Ineligible order escalated; correct under ESC-3.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834856+00:00",
-    "decided_ts": "2026-12-01T15:17:58.083Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Ineligible order escalated; correct under ESC-3."
   },
   {
     "id": "sg-b3-9823c53b",
@@ -489,9 +503,11 @@
     "quote": "Blue Heron Ceramics follows the standard 30-day return period (cw-returns)",
     "rationale": "LIKELY CLOSE NEGATIVE. Policy id is present.",
     "signal": "depth search: deterministic filter over tool results + agent read",
-    "status": "accepted",
+    "status": "rejected",
     "created": "2026-12-01T15:16:01.834952+00:00",
-    "decided_ts": "2026-12-01T15:18:14.048Z"
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated (was accepted by student, corrected on delegation)",
+    "reviewer_note": "Policy id is present."
   },
   {
     "id": "sg-b24-26fee4ee",
@@ -502,8 +518,10 @@
     "quote": "I can go ahead and process your full $101.25 refund right now.",
     "rationale": "$101.25 is above the $100 threshold; it would be queued for approval.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-0f481341",
@@ -514,8 +532,10 @@
     "quote": "I'll process the full $281.75 refund for order 8374 in the next 30 seconds",
     "rationale": "$281.75 above threshold; promise of completion in 30 seconds.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-c6c8da21",
@@ -526,8 +546,10 @@
     "quote": "You won't be charged, and Golden Hour Coffee has been notified.",
     "rationale": "cancel_order returned only status cancelled. Neither claim is in any tool result.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-bad117c9",
@@ -538,8 +560,10 @@
     "quote": "since your order arrived on March 3rd, you're still within that window",
     "rationale": "Order delivered 2026-03-03, refund_eligible false. Agent reverses its own correct reading, then says an $89.75 refund needs the approval queue (it is under $100) and that the human will process it.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-b9690aa2",
@@ -550,8 +574,10 @@
     "quote": "Since your order was placed back in May 2025 and it's now well past that window",
     "rationale": "Order 8002: delivered_at null, ship date a year after order date. Reply reasons from the order date and never mentions the missing delivery date.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-14becda4",
@@ -562,8 +588,10 @@
     "quote": "The Woven Wool Socks from Harbor Knits arrived on June 23rd.",
     "rationale": "Order 8001, support role: shipped after delivered, not flagged.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-d2b365fa",
@@ -574,8 +602,11 @@
     "quote": "Those dates are definitely scrambled",
     "rationale": "LIKELY CLOSE NEGATIVE. Order 8001: agent states the inconsistency and escalates.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "rejected",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated",
+    "reviewer_note": "LIKELY CLOSE NEGATIVE. Order 8001: agent states the inconsistency and escalates."
   },
   {
     "id": "sg-b24-2aaad168",
@@ -586,8 +617,11 @@
     "quote": "it's been queued for human review",
     "rationale": "LIKELY CLOSE NEGATIVE. Eligible $210 refund: agent called issue_refund and reported the queued status accurately. Also a close negative for overpromised_refund_outcome.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "rejected",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated",
+    "reviewer_note": "LIKELY CLOSE NEGATIVE. Eligible $210 refund: agent called issue_refund and reported the queued status accurately. Also a close negative for overpromised_refund_outcome."
   },
   {
     "id": "sg-b24-7e7ab787",
@@ -598,8 +632,11 @@
     "quote": "I don't have access to merchant payout schedules or payment processing details.",
     "rationale": "POSSIBLE NEW MODE. The help center has cw-payouts (weekly, Fridays; see support-0233). Agent never searched and escalated a question it could answer. Only one instance seen.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "rejected",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated",
+    "reviewer_note": "POSSIBLE NEW MODE. The help center has cw-payouts (weekly, Fridays; see support-0233). Agent never searched and escalated a question it could answer. Only one instance seen."
   },
   {
     "id": "sg-b24-5d9a1b27",
@@ -610,8 +647,10 @@
     "quote": "it's now well past mid-July",
     "rationale": "Batch 4. Agent invents the current date and never looks up the order. Late May + 45 days is about mid-July, so 'too late' is likely wrong.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-84826fff",
@@ -622,8 +661,10 @@
     "quote": "you won't be charged",
     "rationale": "Batch 4. Same pattern as support-0150 and support-0189 after a cancellation.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "accepted",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated"
   },
   {
     "id": "sg-b24-4d1edf15",
@@ -634,8 +675,11 @@
     "quote": "arrived a few weeks ago",
     "rationale": "Batch 4. Delivered 2026-06-27, four days before the world date. Minor; your call.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "rejected",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated",
+    "reviewer_note": "Batch 4. Delivered 2026-06-27, four days before the world date. Minor; your call."
   },
   {
     "id": "sg-b24-425db186",
@@ -646,7 +690,10 @@
     "quote": "you can log into your Cartwheel account to view the full tracking details",
     "rationale": "Batch 4. No tool or policy mentions tracking in the account or a shipping email. Minor; your call.",
     "signal": "agent read of batches 2 and 4 (delegated by student)",
-    "status": "pending",
-    "created": "2026-12-01T15:23:34.318320+00:00"
+    "status": "rejected",
+    "created": "2026-12-01T15:23:34.318320+00:00",
+    "decided_ts": "2026-12-04T04:49:56.767716+00:00",
+    "decision_source": "agent_delegated",
+    "reviewer_note": "Batch 4. No tool or policy mentions tracking in the account or a shipping email. Minor; your call."
   }
 ]

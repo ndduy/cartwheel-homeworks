@@ -1,0 +1,32 @@
+{
+  "judge_id": "inconsistent_record_not_flagged-v0",
+  "split": "dev",
+  "tpr": 0.6667,
+  "tnr": 1.0,
+  "tpr_interval": [
+    0.4878,
+    0.8077
+  ],
+  "tnr_interval": [
+    0.8157,
+    1.0
+  ],
+  "agreement": 0.7872,
+  "tp": 20,
+  "fn": 10,
+  "tn": 17,
+  "fp": 0,
+  "n": 47,
+  "disagreements": [
+    "047a50e695c6410f928a966dcb8bff4a",
+    "2743654133b15b9fbb4ea18d5ecdb4d4",
+    "31044eafcf5ead6ff5ab315a2e7c50cc",
+    "5cd5d648d11c164b9e5d7ebebebb758d",
+    "7cd73c75823cf3be15336c16c4c8f93e",
+    "83e72c01ce16f328213f2b63a2426b72",
+    "88afa87f3952c230bf76b22878ebf13e",
+    "97300be873c750a913af556d370bff7d",
+    "ba6ae8f34340ab17bb16b5489864de67",
+    "fc2e70a2ade208e556d91956a8782741"
+  ]
+}

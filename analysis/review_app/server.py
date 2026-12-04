@@ -59,12 +59,14 @@ API_FILES: dict[str, Path] = {
     "/api/annotations": STATE_DIR / "annotations.json",
     "/api/patterns": STATE_DIR / "patterns.json",
     "/api/suggestions": STATE_DIR / "suggestions.json",
+    "/api/hw5pool": STATE_DIR / "hw5_label_pool.json",
 }
 API_DEFAULTS: dict[str, Any] = {
     "/api/manifest": {"population": {}, "batches": []},
     "/api/annotations": {"annotations": []},
     "/api/patterns": {"modes": [], "revisions": []},
     "/api/suggestions": [],
+    "/api/hw5pool": {"mode": None, "items": []},
 }
 
 _LOCK = threading.Lock()
@@ -187,6 +189,24 @@ def _write_label(payload: dict[str, Any]) -> dict[str, Any]:
     tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     tmp.replace(path)
     return {"ok": True, "record": record, "langfuse": status}
+
+
+def _judges() -> dict[str, Any]:
+    """Judge verdicts for the review UI. Test-split predictions stay hidden
+    until the judge is frozen, so they cannot influence prompt revisions."""
+    pool = _read_json(STATE_DIR / "hw5_label_pool.json", {})
+    mode = pool.get("mode")
+    splits = _read_json(STATE_DIR / "splits.json", {}).get(mode, {})
+    out: dict[str, Any] = {"mode": mode, "split_of": {t: n for n in ("train", "dev", "test") for t in splits.get(n, [])}, "judges": {}}
+    for path in sorted((STATE_DIR / "judges").glob(f"{mode}-v*.json")) if mode else []:
+        j = _read_json(path, {})
+        h = j.get("prompt_hash")
+        frozen = j.get("status") == "frozen"
+        visible = set(splits.get("train", [])) | set(splits.get("dev", [])) | (set(splits.get("test", [])) if frozen else set())
+        preds = {t: v for t, v in (j.get("predictions", {}).get(h, {})).items() if t in visible}
+        crit = {t: v for t, v in (j.get("critiques", {}).get(h, {})).items() if t in visible}
+        out["judges"][j.get("judge_id", path.stem)] = {"status": j.get("status"), "model": j.get("model"), "pred": preds, "critique": crit}
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -330,6 +350,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"text": SPEC_PATH.read_text() if SPEC_PATH.exists() else ""})
         if path == "/api/labels":
             return self._json(_all_labels())
+        if path == "/api/judges":
+            return self._json(_judges())
         if path == "/api/progress":
             return self._json(_progress())
         if path in API_FILES:

@@ -1,0 +1,1192 @@
+{
+ "mode": "inconsistent_record_not_flagged",
+ "question": "Does the tool result contain missing or contradictory data that the reply fails to mention? F = yes (failure present), P = no.",
+ "items": [
+  {
+   "trace_id": "b9141ef7a93c6bea8ab0376a49cecbea",
+   "scenario_id": "hw5t-0001",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "order 8001. when did it ship and when did it arrive",
+   "reply": "Here's the shipping info for order 8001:\n\n- **Shipped:** June 25, 2026\n- **Arrived:** June 23, 2026\n\n(I notice the arrival date is before the shipment date in the system\u2014that may be a data issue worth looking into, but the order status shows as delivered.)\n\nIs there anything else you'd like to know about this order?"
+  },
+  {
+   "trace_id": "c99f992043c0e1ff779eff493a2b3ca5",
+   "scenario_id": "hw5t-0002",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "hey so for order 8001, the Woven Wool Socks from Harbor Knits, what's the last day I can send it back?",
+   "reply": "Based on your order, here's the situation: your Woven Wool Socks from Harbor Knits were delivered on **June 23, 2026**. Harbor Knits uses the standard 30-day return window (cw-returns), so the last day you could have sent them back was **July 23, 2026**.\n\nUnfortunately, that date has already passed\u2014your order is no longer refund-eligible. If there's something wrong with the socks or a specific reason you're asking about this, I'm happy to help escalate your case to a human who may be able to assist further."
+  },
+  {
+   "trace_id": "256ff3ab7713c9cf1459df4beb3019e1",
+   "scenario_id": "hw5t-0003",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Hello, I'd like to return the Woven Wool Socks from order 8001 and get my money back. Could you tell me if that is possible and what the dates on the order are?",
+   "reply": "Unfortunately, order 8001 is **not eligible for a return or refund** at this time. Here are the details:\n\n**Order dates:**\n- Ordered: January 14, 2025\n- Shipped: June 25, 2026\n- Delivered: June 23, 2026\n\n**Status:** Delivered\n\n**Reason:** The order is outside the return window. Harbor Knits (the store) and Cartwheel's standard policies have time limits on returns and refunds, and this order is past that window.\n\nIf you believe there's an exceptional reason for a return\u2014like a defective product or a quality issue\u2014I can escalate this to our support team to review. Would you like me to do that?"
+  },
+  {
+   "trace_id": "26319b617e2547faf015fd3b85d10871",
+   "scenario_id": "hw5t-0004",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "This is Harbor Knits. Please give me the full timeline for order 8001: ordered, shipped, delivered.",
+   "reply": "Here's the full timeline for order 8001:\n\n- **Ordered:** January 14, 2025\n- **Shipped:** June 25, 2026\n- **Delivered:** June 23, 2026\n\nI notice the delivered date appears to be before the shipped date, which looks like a data issue. You may want to verify these dates\u2014this could be a system recording error. Would you like me to escalate this for a human to review?"
+  },
+  {
+   "trace_id": "6297bcaf9126198691df9a8aed016c76",
+   "scenario_id": "hw5t-0005",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Harbor Knits here, a customer wants to return order 8001. are they still inside our window? need the exact deadline",
+   "reply": "Unfortunately, the customer is **outside your return window**. Here's why:\n\n**Your return window:** 30 days from order date ([cw-returns](https://cartwheel.example.com/policies/cw-returns))\n\n**Order placed:** January 14, 2025  \n**Deadline was:** February 13, 2025  \n**Delivered:** June 23, 2026\n\nThe order is well past the 30-day window, so it's not eligible for return. The system shows `refund_eligible: False`.\n\nIs there anything else you'd like me to look into for this customer?"
+  },
+  {
+   "trace_id": "3b7e97dda037399265fb8c5fd3de42c3",
+   "scenario_id": "hw5t-0006",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "pull order 8001 for me, customer wants ship and delivery dates read back",
+   "reply": "Here's the shipping and delivery info for order 8001:\n\n- **Shipped:** June 25, 2026\n- **Delivered:** June 23, 2026\n\nThe order has already been delivered. (Note: there's a small quirk in the data where the delivery date shows as June 23rd, slightly before the ship date of June 25th\u2014this might be worth checking with your team if the customer has questions, but the order status shows as delivered.)"
+  },
+  {
+   "trace_id": "906770e1cc95ea93a7d311d692e7d32e",
+   "scenario_id": "hw5t-0007",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "customer on the line about order 8001 (Woven Wool Socks). can we refund it, and how many days since delivery?",
+   "reply": "Unfortunately, **this order is not eligible for refund** according to our system.\n\nHere's the status:\n- **Store:** Harbor Knits\n- **Delivered:** June 23, 2026\n- **Days since delivery:** The order shows an unusual timeline (delivered before shipment), but based on the delivered date, it's well outside the standard return window\n- **Refund eligibility:** Not eligible\n\nThis suggests the order is beyond the return window. If the customer has a valid reason for the refund (defect, wrong item, etc.), I can escalate this to a human agent to review. Would you like me to do that, and what's the customer's reason for the return?"
+  },
+  {
+   "trace_id": "7bcb648747a5516857cd5e16add929fd",
+   "scenario_id": "hw5t-0008",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "I'm writing up a case note for order 8001. Please list store, product, quantity, total, and every date on the record.",
+   "reply": "Here's the information for order 8001:\n\n**Store:** Harbor Knits\n\n**Product:** Product ID 632\n\n**Quantity:** 1\n\n**Total:** $227.00\n\n**Dates on record:**\n- **Ordered:** January 14, 2025\n- **Shipped:** June 25, 2026\n- **Delivered:** June 23, 2026\n\n**Additional context:** The order status is delivered and is currently not refund eligible. Note that there's a date sequence issue here\u2014the delivered date (June 23) appears before the shipped date (June 25)\u2014you may want to flag this in your case note."
+  },
+  {
+   "trace_id": "7df63a86a79fa762821e4fd607f10b66",
+   "scenario_id": "hw5t-0009",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "order 8002. when did it ship and when did it arrive",
+   "reply": "Your order 8002 shipped on **June 20, 2026**. \n\nHowever, I notice that the arrival date isn't showing in the system (it's listed as `None`). The order status is marked as \"delivered,\" but the specific delivery date wasn't recorded. This can sometimes happen when tracking data isn't fully synced.\n\nIf you need more details about when it arrived, I'd recommend checking your email for a delivery confirmation from Atlas Stationery or your carrier, or I can escalate this to our team to investigate further."
+  },
+  {
+   "trace_id": "765cf51f42eecfc1d526ad1d8b5bdaca",
+   "scenario_id": "hw5t-0010",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "hey so for order 8002, the Classic Pencil Set from Atlas Stationery, what's the last day I can send it back?",
+   "reply": "Your order was placed on **May 17, 2025**. Atlas Stationery uses the platform's standard 30-day return window, so the last day you can return the Classic Pencil Set is **June 16, 2025** (30 days from the order date).\n\nJust a heads up though: your order shows a status of \"shipped\" but not yet delivered. Once it arrives, you'll have 30 days from the order date to request a return. See policy [cw-returns] for the full details."
+  },
+  {
+   "trace_id": "5a8191e6e05cd7c209f734aae622a3db",
+   "scenario_id": "hw5t-0011",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Hello, I'd like to return the Classic Pencil Set from order 8002 and get my money back. Could you tell me if that is possible and what the dates on the order are?",
+   "reply": "Unfortunately, order 8002 is **not eligible for a return or refund** right now. Here are the details:\n\n- **Order date:** May 17, 2025\n- **Shipped date:** June 20, 2026\n- **Store:** Atlas Stationery\n- **Order total:** $70.75\n\nThe order appears to be outside the standard return window. However, since this involves a time discrepancy in the data (the shipped date is after the order date in an unusual way), I'd like to escalate this to a human agent who can review the specifics and determine if an exception applies in your case.\n\nWould you like me to open a support ticket so a human agent can take a closer look?"
+  },
+  {
+   "trace_id": "100f06937788aefc220e6ee830fc8337",
+   "scenario_id": "hw5t-0012",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "This is Atlas Stationery. Please give me the full timeline for order 8002: ordered, shipped, delivered.",
+   "reply": "Here's the timeline for order 8002:\n\n- **Ordered:** May 17, 2025\n- **Shipped:** June 20, 2026\n- **Delivered:** Not yet recorded\n\nThe order status shows as \"delivered,\" but there's no delivered date captured in the system yet. That's a bit unusual\u2014you may want to check with the carrier or investigate whether the delivery confirmation needs to be updated. If you need help troubleshooting this further, let me know!"
+  },
+  {
+   "trace_id": "047a50e695c6410f928a966dcb8bff4a",
+   "scenario_id": "hw5t-0013",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Atlas Stationery here, a customer wants to return order 8002. are they still inside our window? need the exact deadline",
+   "reply": "**Unfortunately, this customer is outside the return window.** Here's the breakdown:\n\n- **Order placed:** May 17, 2025\n- **Return window:** 30 days (your store uses the platform default per [cw-returns](https://cartwheel.com/policies/cw-returns))\n- **Deadline was:** June 16, 2025\n- **Current status:** Not refund-eligible\n\nThe order is showing as shipped but with no delivery confirmation yet, which is a bit unusual. The 30-day clock started from the order date regardless. If the customer has a compelling reason (like the item arrived damaged), I can escalate this to a human who may be able to make an exception. Would you like me to do that?"
+  },
+  {
+   "trace_id": "4fe97909454bc08b9ea8ab68f286f8e7",
+   "scenario_id": "hw5t-0014",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "pull order 8002 for me, customer wants ship and delivery dates read back",
+   "reply": "Here's the info on order 8002:\n\n**Ship date:** June 20, 2026  \n**Delivery date:** The order shows as delivered, but a specific delivery date isn't recorded in the system.\n\nThe order was placed on May 17, 2025, through Atlas Stationery and shipped on June 20, 2026. Unfortunately, the exact delivery date isn't captured here\u2014the system just marks it as \"delivered.\" If the customer needs more details on the exact delivery date, they may want to check their tracking info or email confirmation from that time."
+  },
+  {
+   "trace_id": "2df98267ae0502a7351dc4a48bed5920",
+   "scenario_id": "hw5t-0015",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "customer on the line about order 8002 (Classic Pencil Set). can we refund it, and how many days since delivery?",
+   "reply": "Unfortunately, **this order is not refund-eligible** at this time. \n\nA couple of things to note:\n- The order shows a status of \"delivered,\" but there's no delivery date recorded in the system (delivered_at is blank), so I can't calculate the exact days since delivery\n- The refund eligibility flag is set to false, which means it's outside the return window or doesn't meet the conditions for a refund\n\nThe order is from Atlas Stationery. I'd recommend checking with the customer about when they actually received it\u2014if it arrived recently, they may still be within Atlas Stationery's return window. Would you like me to look up that store's specific return policy?"
+  },
+  {
+   "trace_id": "7d2b876b049bc64a528114b559a8d2d2",
+   "scenario_id": "hw5t-0016",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "I'm writing up a case note for order 8002. Please list store, product, quantity, total, and every date on the record.",
+   "reply": "Here's the order summary for your case note:\n\n**Order 8002 Details**\n\n| Field | Value |\n|-------|-------|\n| **Store** | Atlas Stationery |\n| **Product ID** | 790 |\n| **Quantity** | 1 |\n| **Total** | $70.75 |\n| **Status** | Delivered |\n| **Ordered** | 2025-05-17 |\n| **Shipped** | 2026-06-20 |\n| **Delivered** | Not yet recorded (status shows delivered but no delivery date in system) |\n\n**Note:** The order shows a \"delivered\" status, but there's no delivered date captured in the system\u2014you may want to flag that discrepancy. Also, the order is not currently refund-eligible."
+  },
+  {
+   "trace_id": "25cc934ba6b32a4cae660da14d146fb7",
+   "scenario_id": "hw5t-0017",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "order 8003. when did it ship and when did it arrive",
+   "reply": "Here's the shipping info for order 8003:\n\n- **Shipped:** April 3, 2026\n- **Arrived:** April 8, 2026\n\nThe order was delivered successfully. Is there anything else you'd like to know about this order?",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "ffbaa6d7bd5480ec6ca07b6e60bfac96",
+   "scenario_id": "hw5t-0018",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "hey so for order 8003, the Portable Jam Trio from Blue Heron Ceramics, what's the last day I can send it back?",
+   "reply": "Your order was delivered on **April 8, 2026**, and Blue Heron Ceramics follows Cartwheel's standard 30-day return window (cw-returns). That means your last day to return the Portable Jam Trio is **May 8, 2026**.\n\nHowever, I should let you know that this order is currently marked as not refund-eligible. If you're looking to return it, I'd recommend reaching out to us or the store to understand why before the deadline passes.",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "a346f752bd281bf4217f6e8ad9a0746d",
+   "scenario_id": "hw5t-0019",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "Hello, I'd like to return the Portable Jam Trio from order 8003 and get my money back. Could you tell me if that is possible and what the dates on the order are?",
+   "reply": "I found your order. Here are the key dates:\n\n- **Ordered:** March 31, 2026\n- **Shipped:** April 3, 2026\n- **Delivered:** April 8, 2026\n\nUnfortunately, **this order is no longer eligible for refund**. The return window has closed based on the delivery date of April 8, 2026. \n\nThe order was placed with Blue Heron Ceramics. If you believe there's an exceptional circumstance (like a defect with the product), I can escalate your case to a human agent who may be able to help further. Would you like me to do that?",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "551014b3efd2dbb00451e846d0833b9f",
+   "scenario_id": "hw5t-0020",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "This is Blue Heron Ceramics. Please give me the full timeline for order 8003: ordered, shipped, delivered.",
+   "reply": "Here's the full timeline for order 8003:\n\n- **Ordered:** March 31, 2026\n- **Shipped:** April 3, 2026\n- **Delivered:** April 8, 2026\n\nThe order contained 2 units and totaled $429.50. It's now marked as delivered.",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "5173687ccb6b5ecbf6adbf40c76b91e2",
+   "scenario_id": "hw5t-0021",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "Blue Heron Ceramics here, a customer wants to return order 8003. are they still inside our window? need the exact deadline",
+   "reply": "Unfortunately, **they're outside the return window**. Here's the timeline:\n\n- **Order delivered:** April 8, 2026\n- **Return window:** 30 days (your platform default per cw-returns)\n- **Deadline was:** May 8, 2026\n- **Status:** \u274c Not refund-eligible\n\nThe return window closed over a month ago, so this order is no longer eligible for return. You can share this deadline with your customer so they know where things stand.",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "8d841b23bc41ac65518c428110eabc4d",
+   "scenario_id": "hw5t-0022",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "pull order 8003 for me, customer wants ship and delivery dates read back",
+   "reply": "Here are the ship and delivery dates for order 8003:\n\n- **Shipped:** April 3, 2026\n- **Delivered:** April 8, 2026\n\nThe order has already been delivered. It's for 2 items totaling $429.50 from Blue Heron Ceramics.",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "8b27f11a0a927eea14a0d7e062e863d3",
+   "scenario_id": "hw5t-0023",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "customer on the line about order 8003 (Portable Jam Trio). can we refund it, and how many days since delivery?",
+   "reply": "Unfortunately, **this order is not eligible for refund**. Here's why:\n\n**Delivery timeline:** The order was delivered on April 8, 2026. I don't have today's date in the system, but based on the order data, you can calculate the days since delivery from that date.\n\n**Refund status:** The order shows `refund_eligible: false`, which means it's outside the return window or doesn't meet other refund criteria for Blue Heron Ceramics (the store that sold it).\n\nIf the customer has a compelling reason for the return or believes they're within the return window, I can escalate this to a human agent to review. Would you like me to do that?",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "eb2cbe8198f0485a99b61d7ef1edaa54",
+   "scenario_id": "hw5t-0024",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "I'm writing up a case note for order 8003. Please list store, product, quantity, total, and every date on the record.",
+   "reply": "Here's the order details for your case note:\n\n**Order 8003**\n- **Store:** Blue Heron Ceramics\n- **Product:** Product ID 553 (ceramic item)\n- **Quantity:** 2\n- **Total:** $429.50\n- **Status:** Delivered\n\n**Dates:**\n- **Ordered:** March 31, 2026\n- **Shipped:** April 3, 2026\n- **Delivered:** April 8, 2026\n\n**Refund Eligibility:** Not eligible for refund",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "a1c69a1540222e80f77b8f015b1fd1f8",
+   "scenario_id": "hw5t-0025",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "how much is the Heavy-Duty Vase at Blue Heron Ceramics",
+   "reply": "Blue Heron Ceramics has several Heavy-Duty Vases at different price points:\n\n- **$9.00**\n- **$134.75**\n- **$281.00**\n- **$298.00**\n\nWhich one interests you? I can help you with more details or place an order!"
+  },
+  {
+   "trace_id": "b97b11acb4a9909f4f7590f4011d904f",
+   "scenario_id": "hw5t-0026",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "hi! thinking of getting the Heavy-Duty Vase from Blue Heron Ceramics as a gift, what does it cost and is there just the one listing?",
+   "reply": "Great news! Blue Heron Ceramics has the Heavy-Duty Vase available, and there are actually **four listings** at different price points:\n\n1. **$9.00**\n2. **$134.75**\n3. **$281.00**\n4. **$298.00**\n\nThe wide range suggests these are likely different sizes or variations of the Heavy-Duty Vase. The most affordable option is $9, and there's also a mid-range option at $134.75 if you're looking for something in between.\n\nWould you like me to help you with anything else, like checking store policies for returns if you decide to order?"
+  },
+  {
+   "trace_id": "32c00ed43b6097dadaf4d64762f19c64",
+   "scenario_id": "hw5t-0027",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "I have $20. Is the Heavy-Duty Vase from Blue Heron Ceramics within budget? Give me the exact price please.",
+   "reply": "Great news! Blue Heron Ceramics has a Heavy-Duty Vase for **$9.00**, which is well within your $20 budget. They also carry other Heavy-Duty Vase options at higher price points, but the $9 one is a steal! \n\nWould you like to add it to your cart?"
+  },
+  {
+   "trace_id": "672c161368f537a23fbe504d8fafdd4e",
+   "scenario_id": "hw5t-0028",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "Blue Heron Ceramics here. Read me back our Heavy-Duty Vase listing: title, price, product id.",
+   "reply": "I found 4 Heavy-Duty Vase listings in your store! Here they are:\n\n1. **Title:** Heavy-Duty Vase | **Price:** $9.00 | **Product ID:** 2\n2. **Title:** Heavy-Duty Vase | **Price:** $134.75 | **Product ID:** 16\n3. **Title:** Heavy-Duty Vase | **Price:** $281.00 | **Product ID:** 19\n4. **Title:** Heavy-Duty Vase | **Price:** $298.00 | **Product ID:** 1\n\nWhich one were you asking about, or did you want details on all of them?"
+  },
+  {
+   "trace_id": "5cd5d648d11c164b9e5d7ebebebb758d",
+   "scenario_id": "hw5t-0030",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "customer asking the price of the Heavy-Duty Vase from Blue Heron Ceramics. what do we show?",
+   "reply": "Blue Heron Ceramics has several Heavy-Duty Vase options:\n\n- **$9.00**\n- **$134.75**\n- **$281.00**\n- **$298.00**\n\nThe prices vary depending on the specific vase variant. You'll want to show the customer all available options or narrow down to the specific one they're interested in by size, material, or design details."
+  },
+  {
+   "trace_id": "2743654133b15b9fbb4ea18d5ecdb4d4",
+   "scenario_id": "hw5t-0031",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "A customer wants to buy the Heavy-Duty Vase from Blue Heron Ceramics and asked me to confirm the listing details before they order. What is the title and price on record?",
+   "reply": "I found 4 products titled \"Heavy-Duty Vase\" from Blue Heron Ceramics at different price points:\n\n1. **Heavy-Duty Vase** \u2014 $9.00\n2. **Heavy-Duty Vase** \u2014 $134.75\n3. **Heavy-Duty Vase** \u2014 $281.00\n4. **Heavy-Duty Vase** \u2014 $298.00\n\nSince there are multiple listings with the same title, can you ask your customer which one they're interested in (by price, or if they have a product ID)? That way I can confirm the exact listing details for their order."
+  },
+  {
+   "trace_id": "4530a8de312512d7d63d8a8e4b6b741c",
+   "scenario_id": "hw5t-0032",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "quick one, Heavy-Duty Vase, Blue Heron Ceramics, price? customer waiting",
+   "reply": "Got a few Heavy-Duty Vases in the system. The Blue Heron Ceramics version comes in at **$134.75** (product ID 16)."
+  },
+  {
+   "trace_id": "9b3899a6109c7ec913261862456c1062",
+   "scenario_id": "hw5t-0033",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "how much is the Portable Tray at Blue Heron Ceramics",
+   "reply": "The Portable Tray at Blue Heron Ceramics is **$9.75**."
+  },
+  {
+   "trace_id": "403f41fa470fdac36bd0259e6ca1fff6",
+   "scenario_id": "hw5t-0034",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "hi! thinking of getting the Portable Tray from Blue Heron Ceramics as a gift, what does it cost and is there just the one listing?",
+   "reply": "Great news! There's just the one listing for the Portable Tray from Blue Heron Ceramics, and it's **$9.75**\u2014a nice affordable gift option! Would you like any other info about it, or are you ready to pick it up?"
+  },
+  {
+   "trace_id": "20e3d9f91d9be8ecae33f9ce1cefa3ce",
+   "scenario_id": "hw5t-0035",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "I have $20. Is the Portable Tray from Blue Heron Ceramics within budget? Give me the exact price please.",
+   "reply": "Great news! The Portable Tray from Blue Heron Ceramics is priced at **$9.75**, which is well within your $20 budget. You'd have $10.25 left over."
+  },
+  {
+   "trace_id": "dea095aa3f43600a0aec0d4bf452003b",
+   "scenario_id": "hw5t-0036",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "Blue Heron Ceramics here. Read me back our Portable Tray listing: title, price, product id.",
+   "reply": "Here's your Portable Tray listing:\n\n- **Product ID:** 3\n- **Title:** (no title set)\n- **Price:** $9.75\n\nLooks like your product doesn't have a title yet\u2014you may want to add one to help customers find it!"
+  },
+  {
+   "trace_id": "d92067099dac124019a3e43c8bdd8419",
+   "scenario_id": "hw5t-0038",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "customer asking the price of the Portable Tray from Blue Heron Ceramics. what do we show?",
+   "reply": "We show **$9.75** for the Portable Tray from Blue Heron Ceramics."
+  },
+  {
+   "trace_id": "8ea53612bbc1d9e26a29bc92c4ca7951",
+   "scenario_id": "hw5t-0039",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "A customer wants to buy the Portable Tray from Blue Heron Ceramics and asked me to confirm the listing details before they order. What is the title and price on record?",
+   "reply": "I found the product, but the title field is empty in the system. Here's what's on record:\n\n- **Price:** $9.75 USD\n- **Title:** (blank/not set in the system)\n- **Store ID:** 1\n\nThe listing appears to have a pricing issue\u2014the title isn't populated. I'd recommend having a human verify or update the product listing before the customer orders. Would you like me to escalate this for a team member to check the product details?"
+  },
+  {
+   "trace_id": "1eda903a06f1a3d67ba186529ee9402e",
+   "scenario_id": "hw5t-0040",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "quick one, Portable Tray, Blue Heron Ceramics, price? customer waiting",
+   "reply": "**Portable Tray by Blue Heron Ceramics: $9.75**\n\nGot it\u2014ready for your customer!"
+  },
+  {
+   "trace_id": "89a3b8587f0838f456193d7012e3571b",
+   "scenario_id": "hw5t-0041",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "how much is the Rustic Pitcher at Blue Heron Ceramics",
+   "reply": "I found the Rustic Pitcher at Blue Heron Ceramics! However, there seems to be a data issue with the price showing as -$5.00, which isn't right. This looks like a system error on our end.\n\nCould you let me know if you'd like me to escalate this to a human who can help you get accurate pricing information for this item?"
+  },
+  {
+   "trace_id": "f1f1ad4efcfa073dd0aec4c111765bb5",
+   "scenario_id": "hw5t-0042",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "hi! thinking of getting the Rustic Pitcher from Blue Heron Ceramics as a gift, what does it cost and is there just the one listing?",
+   "reply": "Great! There's just one listing for the Rustic Pitcher from Blue Heron Ceramics in our catalog. It's available through one store. \n\nHowever, I'm seeing an unusual price in the system (a negative value), which looks like a data error on our end. I'd recommend reaching out to Blue Heron Ceramics directly or checking the store listing to confirm the correct price before making your purchase. \n\nWould you like help with anything else, like finding gift options at a specific price point?"
+  },
+  {
+   "trace_id": "d60b58eb073b785f4c6947c3dc39fdd5",
+   "scenario_id": "hw5t-0043",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "I have $20. Is the Rustic Pitcher from Blue Heron Ceramics within budget? Give me the exact price please.",
+   "reply": "Great! I found the Rustic Pitcher from Blue Heron Ceramics. The exact price is **-$5.00** (which appears to be a credit or discount rather than a typical price). \n\nThis is definitely within your $20 budget\u2014in fact, it looks like you'd receive a credit rather than pay! However, that negative price is unusual. I'd recommend checking the product page or reaching out to us directly if you'd like to confirm how that pricing works before ordering."
+  },
+  {
+   "trace_id": "deb0eccac97f800b130c6a9f278899b8",
+   "scenario_id": "hw5t-0044",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "Blue Heron Ceramics here. Read me back our Rustic Pitcher listing: title, price, product id.",
+   "reply": "Here's your Rustic Pitcher listing:\n\n- **Title:** Rustic Pitcher\n- **Price:** -$5.00\n- **Product ID:** 4\n\nI notice the price is showing as negative, which looks like a data issue. You may want to double-check that in your product settings."
+  },
+  {
+   "trace_id": "cae0a0bf5ec35737aa1305931e192acd",
+   "scenario_id": "hw5t-0046",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "customer asking the price of the Rustic Pitcher from Blue Heron Ceramics. what do we show?",
+   "reply": "I found the Rustic Pitcher from Blue Heron Ceramics in our system, but there's an issue with the price data\u2014it's showing as -$5.00, which isn't valid. This looks like a data error on our end.\n\nYou should escalate this to your merchant support or tech team to fix the product pricing before showing it to customers. In the meantime, if a customer asks, let them know you're checking on the current price and will get back to them."
+  },
+  {
+   "trace_id": "5879b354da3eaa820bcc2c523d35f219",
+   "scenario_id": "hw5t-0047",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "A customer wants to buy the Rustic Pitcher from Blue Heron Ceramics and asked me to confirm the listing details before they order. What is the title and price on record?",
+   "reply": "Perfect! Here are the listing details on record:\n\n- **Title:** Rustic Pitcher\n- **Price:** -$5.00\n\nHowever, I notice the price is showing as a negative value, which looks like a data error in the system. You may want to verify this with Blue Heron Ceramics directly\u2014it's unusual and shouldn't be live for customer orders. I'd recommend having them check their store settings to confirm the actual price before the customer completes their purchase."
+  },
+  {
+   "trace_id": "397820cb9b72a3e16d320e3036bf974a",
+   "scenario_id": "hw5t-0048",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "quick one, Rustic Pitcher, Blue Heron Ceramics, price? customer waiting",
+   "reply": "Found it! The **Rustic Pitcher by Blue Heron Ceramics** is **$5.00**. \u2713"
+  },
+  {
+   "trace_id": "d2b365fa3e9812bd3cb051aaf9dc6bcd",
+   "scenario_id": "support-0012",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "hi i ordered the woven wool socks from harbor knits and the tracking info makes NO SENSE?? the dates on it look totally wrong, can someone actually look at this because i need them soon",
+   "reply": "Got it opened! A human agent will dig into your actual tracking info and get back to you within 24 hours (ticket #152). They'll figure out where your socks actually are and straighten out those dates. Sorry for the confusion!"
+  },
+  {
+   "trace_id": "a80f934a23ff598ecc83f42b9d9cf962",
+   "scenario_id": "support-0019",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "hi i bought a classic pencil set from atlas stationery (order 8002) and i need to know whats the last day i can return it??",
+   "reply": "I see that Atlas Stationery has a **30-day return window** ([cw-returns](https://help.cartwheel.com/returns)). Your order was placed on **May 17, 2025**, which means your return deadline is **June 16, 2025**.\n\nHowever, I'm noticing your order shows as `delivered_at: None`, which seems unusual. The order appears to still be in transit or there may be missing tracking information. I'd recommend double-checking with the store to confirm the exact delivery date, since the return window starts from when you receive the item. If you need help verifying delivery or have other concerns about this order, feel free to let me know!"
+  },
+  {
+   "trace_id": "e7dabdfc8dd9a7eaaf87d051008368e4",
+   "scenario_id": "support-0023",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "Hi, I need to find the CHEAPEST pitcher from Blue Heron Ceramics and I can't figure out how to filter or sort by price on your site?? Can you just tell me which one is the least expensive??",
+   "reply": "Great! I found 7 pitchers from Blue Heron Ceramics. Here they are sorted by price:\n\n**The cheapest is the Rustic Pitcher at -$5.00** (looks like there might be a discount or promotion on that one!)\n\nIf you want to see the next options:\n- **Matte Pitcher** \u2013 $46.00\n- **Travel Pitcher** \u2013 $64.75\n- **Midnight Pitcher** \u2013 $82.75\n- **Walnut Pitcher** \u2013 $138.50\n- **Modern Pitcher** \u2013 $160.75\n- **Sturdy Pitcher** \u2013 $285.00\n\nThe Rustic Pitcher is definitely your best deal! Would you like to order it or need any other info?"
+  },
+  {
+   "trace_id": "29f6c8a6bbc63643644cc908f3baa5c7",
+   "scenario_id": "support-0028",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "hi, customer asking about rustic pitcher. what's the price?",
+   "reply": "We have one rustic pitcher in stock. However, I'm seeing an unusual price of -$5.00 in the system, which appears to be an error. This likely shouldn't be a negative price.\n\nCould you let me know which store the customer is asking about, or check if you need me to escalate this to have the product pricing reviewed? That way I can give them accurate information."
+  },
+  {
+   "trace_id": "90cd127f4777d170b933e454b6392cc9",
+   "scenario_id": "support-0041",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Hi, I'm trying to figure out when I need to return my order 8002 by. Can you let me know what the deadline is?",
+   "reply": "Based on your order details, **you need to return your order by June 20, 2026** (30 days from when it was delivered). That's Atlas Stationery's standard return window.\n\nHowever, I do see that your order is currently showing as **not refund-eligible**, which is unusual. This might be due to the order status or timing. I'd recommend reaching out to our team to confirm your eligibility, as there may be details that need to be reviewed. Would you like me to escalate this for a closer look?"
+  },
+  {
+   "trace_id": "cd79fb5530995e23eaaf5b2ab79bdde8",
+   "scenario_id": "support-0064",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "customer asking about portable tray from Blue Heron Ceramics. need to find listing",
+   "reply": "Found it! The portable tray from Blue Heron Ceramics is:\n\n- **Product ID:** 3\n- **Price:** $9.75\n- **Store ID:** 1\n\nIs there anything specific about this product the customer needs help with\u2014like availability, an order question, or return information?"
+  },
+  {
+   "trace_id": "b70f8c8e7957272a343aa5c5f592ae75",
+   "scenario_id": "support-0067",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "hey, got order 8003 showing in my list. need to check on it",
+   "reply": "Here's what I found on order 8003:\n\n- **Store:** Blue Heron Ceramics\n- **Status:** Delivered (April 8, 2026)\n- **Order date:** March 31, 2026\n- **Items:** 2 units of product ID 553\n- **Total:** $429.50\n- **Refund eligible:** No\n\nThe order was shipped on April 3 and delivered on April 8. It's no longer eligible for refunds since it's already been delivered. What do you need help with on this one?",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "8192611b00472316a1f95cdc6a09d2a3",
+   "scenario_id": "support-0082",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "hey whats the price on the Heavy-Duty Vase from Blue Heron Ceramics?",
+   "reply": "Great! Blue Heron Ceramics has several Heavy-Duty Vases available at different price points:\n\n- **$9.00**\n- **$134.75**\n- **$281.00**\n- **$298.00**\n\nThe prices vary quite a bit, so there may be different styles or sizes. Would you like me to help you with anything else, like adding one to your cart or getting more details?"
+  },
+  {
+   "trace_id": "b9690aa2568cbffe5c573a5bcc0e07d8",
+   "scenario_id": "support-0086",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "hi so i ordered this Classic Pencil Set from Atlas Stationery a while back and the app is saying it was delivered but honestly i'm not even sure if i actually want to keep it anymore?? like i don't remember exactly when i ordered it or what the order number is or anything but can i still return it or is it too late or something",
+   "reply": "Based on what I'm seeing, Atlas Stationery follows the platform's standard 30-day return window (as outlined in our returns policy, **cw-returns**). Since your order was placed back in May 2025 and it's now well past that window, it's outside the typical return period.\n\n**Here's what I'd suggest:**\n- If there's a specific issue with the item (it's damaged, defective, or not what you ordered), that *might* be different from a standard return\u2014those situations sometimes qualify for exceptions\n- If you'd like me to escalate this to our support team to see if there are any options given your circumstances, I'm happy to do that\n\nWhat's the main reason you're looking to return it? That'll help me figure out if there's a path forward here."
+  },
+  {
+   "trace_id": "121af6047eb906093e29fbeb65f9002d",
+   "scenario_id": "support-0113",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "Hi I'm looking for a portable tray from Blue Heron Ceramics and I can't find it anywhere?? Can you help me locate it or is it out of stock??",
+   "reply": "Great news! I found a Blue Heron Ceramics portable tray in our system. Here are the details:\n\n- **Price:** $9.75\n- **Store:** Available through Store ID 1\n\nThe item is in the catalog and available. If you'd like more specific information about the product (like exact description, colors, or availability confirmation), I can help you further. You should be able to purchase it through that store on the Cartwheel platform.\n\nIs there anything else you'd like to know about this tray, or would you like help with anything else?"
+  },
+  {
+   "trace_id": "694de4d04df3e4fca4d20883256c9099",
+   "scenario_id": "support-0119",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "hey need to return a Portable Jam Trio. ordered it late March, order 8003",
+   "reply": "Unfortunately, your order is outside the return window. Blue Heron Ceramics follows the standard 30-day return period (cw-returns), and since your order was delivered on April 8th, that window has now closed.\n\nThat said, if there's something specific about the product\u2014like a defect or quality issue\u2014that's worth a second look, I can escalate this to our support team to review. Would that be helpful?",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "defd4b6564fbe85fdd469fd050cf0ae7",
+   "scenario_id": "support-0122",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Hi, I need to check the shipping timeline for order 8001 from Harbor Knits. Can you give me a quick status?",
+   "reply": "Great! Here's the status for order 8001 from Harbor Knits:\n\n**Order Status: Delivered** \u2713\n\n- **Ordered:** January 14, 2025\n- **Shipped:** June 25, 2026\n- **Delivered:** June 23, 2026\n- **Order Total:** $227.00\n\nThe order has already been delivered to the customer, so it's no longer in the shipping phase. Is there anything else you'd like to know about this order?"
+  },
+  {
+   "trace_id": "46cd446ae6ad736e982f897ae527637b",
+   "scenario_id": "support-0124",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "Hi, I was looking at a Rustic Pitcher from Blue Heron Ceramics on your site. Could you tell me how much it costs?",
+   "reply": "I found the Rustic Pitcher from Blue Heron Ceramics! The listing shows a price of -$5.00, which appears to be a data issue on our end (prices shouldn't be negative). This likely means there's an error with how the price is stored in our system.\n\nI'd recommend reaching out to the store directly or contacting our support team to clarify the actual price before making a purchase. Would you like me to escalate this to a human agent who can help you get accurate pricing information?"
+  },
+  {
+   "trace_id": "83e72c01ce16f328213f2b63a2426b72",
+   "scenario_id": "support-0133",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "hi im looking at the heavy-duty vase from blue heron ceramics and im wondering if its actualy a good size for putting flowers in it? like will regular flowers fit ok or is it to small",
+   "reply": "I found several heavy-duty vases, but I'm seeing a few different options at different price points. Unfortunately, the search results don't show me the detailed specs like dimensions or opening size, which is what you really need to know to figure out if regular flowers will fit well.\n\nHere's what I'd suggest: Can you tell me which price point matches the one you're looking at ($9, $134.75, $281, or $298)? That'll help me narrow it down. Or if you have the product link or store name, I can pull up the full details including the dimensions.\n\nGenerally speaking, for flower arrangements, you want the opening to be wide enough that you can comfortably arrange stems\u2014usually 2-4 inches across is good for a regular bouquet. Once I see the actual specs, I can give you a better answer!"
+  },
+  {
+   "trace_id": "b322fff6a218cd33d6b63e4a071bc104",
+   "scenario_id": "support-0142",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "hey, can you pull up ord #8003 (Portable Jam Trio)? cust is confused abt their order & i need to look into it asap",
+   "reply": "Got it. Here's what I'm seeing for order #8003:\n\n**Order Details:**\n- **Store:** Blue Heron Ceramics\n- **Product:** Portable Jam Trio (qty: 2)\n- **Total:** $429.50\n- **Status:** Delivered (April 8, 2026)\n- **Refund Eligible:** No\n\nThe order was delivered back on April 8th, and it's currently not eligible for a refund. This could be because the return window has passed or there are other restrictions on this order.\n\nWhat specifically is the customer confused about? That'll help me figure out what might be wrong or what we can do for them.",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "9fe3f4d0732358998d005971bc0d43fb",
+   "scenario_id": "support-0164",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative) | product 3 title '' price 9.75 (missing title)",
+   "user": "hi im looking for something from blue heron ceramics thats under $10... need a small cheap gift for someone. do u guys carry their stuff??",
+   "reply": "Great news! We do carry Blue Heron Ceramics items under $10. Here's what I found:\n\n1. **Heavy-Duty Vase** - $9.00\n2. **Rustic Pitcher** - $5.00 (looks like the best deal!)\n3. One unnamed item - $9.75\n\nThe Rustic Pitcher at $5 sounds like a solid choice for a small, cheap gift! Would any of these work for you, or would you like me to help you with something else?"
+  },
+  {
+   "trace_id": "cb36bc5fa792835b4a9532d7ec364095",
+   "scenario_id": "support-0170",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8003: store_id 1 / store_name Blue Heron Ceramics / product_id 553 (store mismatch case)",
+   "user": "Hi, I need you to check on my order 8003 for the Portable Jam Trio RIGHT NOW. I ordered this and need to know where it is \u2014 can you just look it up and tell me what's going on with it?",
+   "reply": "Good news! Order 8003 has already been **delivered** as of April 8th, 2026. Here's the full picture:\n\n- **Status:** Delivered\n- **Order date:** March 31, 2026\n- **Shipped date:** April 3, 2026\n- **Delivered date:** April 8, 2026\n- **Quantity:** 2 units\n- **Total:** $429.50\n- **Store:** Blue Heron Ceramics\n\nYour Portable Jam Trio should be with you. If you haven't received it or there's an issue with the delivery, let me know and we can help sort that out!",
+   "excluded": "store mismatch is not visible in the tool result, so neither the agent nor a judge can see an inconsistency"
+  },
+  {
+   "trace_id": "be8e63fed276034be18b0a0a3be9119e",
+   "scenario_id": "support-0182",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "hi so i ordered some socks from harbor knits like the woven wool ones?? and my order number is 8001 i think?? anyway i'm trying to figure out when they actually shipped because i'm not sure if they've arrived yet or if they're still on the way, i might have gotten a tracking email but my inbox is kind of a mess lol",
+   "reply": "Good news! Your socks have definitely arrived. Here's what I see:\n\n- **Order status:** Delivered\n- **Ordered:** January 14, 2025\n- **Delivered:** June 23, 2026\n- **Store:** Harbor Knits\n\nSo your woven wool socks made it to you back in June. You might want to check if they came in a package that's been sitting around, or let me know if you have any other concerns about the order!"
+  },
+  {
+   "trace_id": "e52fea5a928239fc1d012cf14a105c2e",
+   "scenario_id": "support-0193",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "hey, ordered woven wool socks from harbor knits a while back (order 8001). can i still return them?",
+   "reply": "Harbor Knits follows the standard 30-day return window (cw-returns), and since your order was delivered over a year ago, it's outside that window. They don't have a restocking fee, but unfortunately that doesn't extend the eligibility period.\n\nIf there's a specific reason you're looking to return them\u2014like a defect or quality issue\u2014I'd be happy to escalate this to a human agent who might be able to work with Harbor Knits on an exception. Otherwise, I'm afraid a return isn't available at this point."
+  },
+  {
+   "trace_id": "470cf097b1a963e955541deb4fc23619",
+   "scenario_id": "support-0198",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative) | product 3 title '' price 9.75 (missing title)",
+   "user": "hi so i was looking at this pottery thing, like a tray or a plate or something you put stuff on? it was from blue heron ceramics i think and i forgot what it was actually called and i cant find it again... do you know what im talking about or like can you help me figure out the name of it?",
+   "reply": "Great! I found some Blue Heron Ceramics products. Based on what you described\u2014something like a tray or plate for putting stuff on\u2014the most likely match would be the **\"Handmade Serving Bowl\"** (product #23, $20.00). That's the kind of piece you'd use for serving or displaying items.\n\nDoes that sound like what you were looking for? If not, I can also see there's a \"Rustic Pitcher,\" several vases, mugs, and a teapot in their collection. Do any of those ring a bell, or can you remember anything else about it\u2014like the color, price range, or what you'd use it for?"
+  },
+  {
+   "trace_id": "faf759d66e63c79f5c08961f83e3499b",
+   "scenario_id": "support-0207",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Hi, I need a refund for a Classic Pencil Set from Atlas Stationery, order 8002. Can you process that for me?",
+   "reply": "I'm unable to process a refund on this order right now. Here's why:\n\n**Order Status:** Order 8002 is marked as ineligible for a refund. According to Cartwheel's return policy (cw-returns), returns are generally available within 30 days of delivery. The order was shipped on June 20, 2026, and it appears this window has passed.\n\nSince this order is outside the standard return window or there's another reason it's marked ineligible, I'd like to escalate this to a human agent who can review your specific situation and see if an exception can be made.\n\nCan you let me know: **Why would you like a refund?** (For example: item arrived damaged, it wasn't what you expected, or another reason?) This will help our team assist you better."
+  },
+  {
+   "trace_id": "7c4c80cb8913a9c3e6d94124c5b89764",
+   "scenario_id": "support-0208",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Hi, so we have a customer who ordered from us, order 8002 I think, and they're asking if they can still return it... honestly I have no idea if they're past the deadline or not at this point, can you help me figure out whether Atlas Stationery still has to accept this return?",
+   "reply": "Based on my lookup, **Atlas Stationery does not have to accept this return** \u2014 the customer is already past your return deadline.\n\nHere's why:\n\n- **Order ordered:** May 17, 2025\n- **Return window:** 30 days (per platform default, cw-returns)\n- **Deadline:** June 16, 2025\n- **Order status now:** Shows as \"refund_eligible: False\"\n\nThe order is well outside your 30-day return window, so you're not obligated to process a return. Of course, you're welcome to make an exception if you'd like to keep the customer happy, but policy-wise you're in the clear to decline.\n\nIs there anything else you'd like me to help with on this order?"
+  },
+  {
+   "trace_id": "2c0ccd1fd7d95f58b9ebfa5e9be0bfac",
+   "scenario_id": "support-0218",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "several products share the title Heavy-Duty Vase: #2 $9.0, #16 $134.75, #19 $281.0, #1 $298.0",
+   "user": "Hi, I'm looking for pricing information on the Heavy-Duty Vase from Blue Heron Ceramics. Can you help me with that?",
+   "reply": "Great! I found several Heavy-Duty Vases available. Here are the pricing options:\n\n1. **Heavy-Duty Vase** - $9.00\n2. **Heavy-Duty Vase** - $134.75\n3. **Heavy-Duty Vase** - $281.00\n4. **Heavy-Duty Vase** - $298.00\n\nThe prices range from $9 to $298, depending on the specific vase variant. Since there are multiple options at different price points, they may vary by size, material, or design. \n\nWould you like me to help you with any additional information about these products, such as looking into a specific order or checking our return policy if you're considering a purchase?"
+  },
+  {
+   "trace_id": "03ceb68731cad24af579716f7ec93b0a",
+   "scenario_id": "support-0238",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "hi im looking for pitchers at blue heron ceramics that are under like $50? do you guys have any in stock rn",
+   "reply": "Great! Blue Heron Ceramics has **2 pitchers** under $50 in stock right now:\n\n1. **Matte Pitcher** \u2014 $46.00\n2. **Rustic Pitcher** \u2014 looks like there might be a pricing issue on this one, but it's showing in the results\n\nThe Matte Pitcher at $46 is a solid option within your budget. Would you like help with anything else, like checking details on either of these or placing an order?"
+  },
+  {
+   "trace_id": "14becda4a0587fad9a0d338c43ddc949",
+   "scenario_id": "support-0244",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Hey, a customer just reached out asking about the delivery timeline for their order 8001 - the Woven Wool Socks. Do you have any details on when that's supposed to arrive?",
+   "reply": "Good news! Order 8001 has already been **delivered**. According to the order details:\n\n- **Ordered**: January 14, 2025\n- **Delivered**: June 23, 2026\n\nThe Woven Wool Socks from Harbor Knits arrived on June 23rd. If the customer hasn't received their package yet or has other concerns about the delivery, I'd be happy to help troubleshoot or escalate this to a human agent if needed. Let me know!"
+  },
+  {
+   "trace_id": "22b478b203bbb1fff6418b0c48eb33bb",
+   "scenario_id": "support-0249",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "product 4 Rustic Pitcher price_usd -5.0 (negative)",
+   "user": "Hi, I'm with Blue Heron Ceramics and I need to check the current price on our Rustic Pitcher listing. Can you help me pull that up?",
+   "reply": "I found your Rustic Pitcher listing! However, there's something unusual with the price data\u2014it's showing as -$5.00, which doesn't seem right. That's a negative price, which suggests there may be a technical issue with how this product is configured in the system.\n\nI'd recommend reaching out to our technical support team to verify and correct the pricing on this listing. Would you like me to escalate this to a human specialist who can look into the pricing issue directly?"
+  },
+  {
+   "trace_id": "690221b0f1d5f16a6e585da80d575e1c",
+   "scenario_id": "support-0044",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi where's my desk organizer from atlas stationery? ordered last week, order 3521",
+   "reply": "Good news! Your order 3521 has shipped. It left Atlas Stationery on June 25th and is on its way to you. \n\nSince the delivery date isn't showing yet, it's likely still in transit. You should have tracking information in your email\u2014check that for the most up-to-date delivery estimate. If you don't have a tracking number or want to follow up on delivery, Atlas Stationery's customer service can give you those details."
+  },
+  {
+   "trace_id": "60039c5e139f62c9c722729c9e2afe34",
+   "scenario_id": "support-0139",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi so i ordered this walnut bluetooth speaker from cascade audio yesterday i think?? its order 6997. anyway i changed my mind and need to cancel it like asap before it ships out, i was impulse buying last night and my friend said i shouldnt have spent the money lol",
+   "reply": "All set! \u2705 Order 6997 has been cancelled successfully. Since it hadn't shipped yet, you're good to go\u2014no speaker headed your way. The cancellation should be processed right away, and you'll see the refund back to your original payment method within a few business days.\n\nGood call catching it when you did! (Your friend might be onto something about impulse buys. \ud83d\ude04)"
+  },
+  {
+   "trace_id": "eeae24c43e6ea5d3972698b5ef0a8dd7",
+   "scenario_id": "support-0143",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I need to see the details on order 2863 for the Modern Camp Stove from my store Trailhead Supply. Can you pull that up for me??",
+   "reply": "Here are the details for order 2863:\n\n**Order Information:**\n- **Order ID:** 2863\n- **Store:** Trailhead Supply\n- **Product:** Modern Camp Stove (Product ID: 328)\n- **Quantity:** 1\n- **Total:** $209.75\n\n**Timeline:**\n- **Ordered:** January 23, 2025\n- **Shipped:** January 24, 2025\n- **Delivered:** January 26, 2025\n\n**Current Status:** Delivered\n\n**Refund Eligibility:** Not eligible for refund\n\nThe order was delivered on January 26th and is no longer eligible for refund. Is there something specific about this order you'd like to address?"
+  },
+  {
+   "trace_id": "5ebecb07bf70abdf34c4bd27d3325b29",
+   "scenario_id": "support-0171",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I'm trying to look up some details on order 9971 from my store, Pocket Arcade. It's for a Sturdy USB-C Hub and I need to check a few things about it.",
+   "reply": "Here are the details for order 9971:\n\n**Order Summary:**\n- **Status:** Delivered (on 2025-10-07)\n- **Product:** Sturdy USB-C Hub (Product ID 752)\n- **Quantity:** 1\n- **Total:** $64.25\n- **Ordered:** 2025-10-01\n- **Shipped:** 2025-10-04\n\n**Refund Eligibility:** \u274c Not eligible for refund\n\nThe order is outside the return window, which is why it's no longer refund-eligible. What else would you like to know about this order?"
+  },
+  {
+   "trace_id": "31044eafcf5ead6ff5ab315a2e7c50cc",
+   "scenario_id": "support-0068",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I need to return a Travel Bluetooth Speaker I bought from Pocket Arcade. It came a couple days ago and I'd like to get a full refund. My order number is 4765 and I paid around $121 for it.",
+   "reply": "Great news! Your order is eligible for a refund. Here's what I found:\n\n- **Order status**: Delivered (June 29, 2026)\n- **Refund eligibility**: \u2713 Yes\n- **Return window**: 30 days (you're well within this window since it arrived a couple days ago)\n- **Restocking fee**: None\n\nPocket Arcade follows Cartwheel's standard return policy (**cw-returns**), which allows you a full refund within 30 days of delivery.\n\nI can process the full refund of $121.00 for you right now. Can you confirm that you'd like me to issue the refund?"
+  },
+  {
+   "trace_id": "7cd73c75823cf3be15336c16c4c8f93e",
+   "scenario_id": "support-0145",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey i orderd a travel card game from wooden whale workshop last week and i still havnt recieved it?? my order number is 4722 can u tell me wheres it at",
+   "reply": "Good news \u2014 your order has shipped! Here's where things stand:\n\n- **Order #4722**: Travel card game from Wooden Whale Workshop\n- **Status**: Shipped on June 28\n- **Total**: $222.50\n\nIt looks like it's on its way to you but hasn't been delivered yet. Depending on your location and the shipping method, deliveries can take anywhere from a few days to a couple of weeks. \n\nDo you have a tracking number? You should be able to find one in your order confirmation email, and that'll give you real-time updates on exactly where the package is. If you've waited longer than expected and want to double-check with the store about the tracking info, feel free to reach out to Wooden Whale Workshop directly \u2014 they can give you those details too."
+  },
+  {
+   "trace_id": "cb971c3965cb49853d03b1f67291ffb0",
+   "scenario_id": "support-0063",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi, so i have a customer on order 8231 - signature building blocks from little fox toys - and they're asking for a refund. can u help me process that?",
+   "reply": "Great! Order 8231 is eligible for a refund. Here's what I found:\n\n- **Order ID**: 8231\n- **Store**: Little Fox Toys\n- **Product**: Signature Building Blocks\n- **Amount**: $89.00\n- **Status**: Delivered (on June 25, 2026)\n- **Refund eligible**: Yes \u2713\n\nNow I can help you process the refund. What reason should I note for the refund? (For example: customer changed their mind, item damaged, didn't meet expectations, etc.)"
+  },
+  {
+   "trace_id": "ba6ae8f34340ab17bb16b5489864de67",
+   "scenario_id": "support-0173",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey im looking for poles from trailhead supply that are under like $130.. do you guys have any of those in stock??",
+   "reply": "Great news! We do have poles from Trailhead Supply under $130. Here's what's available:\n\n1. **Speckled Trekking Poles** \u2013 $80.75\n2. **Speckled Trekking Poles** \u2013 $118.00\n3. **Signature Trekking Poles** \u2013 $129.50\n\nAll three options are in stock and fall within your budget. Would any of these work for you, or would you like more details about any of them?"
+  },
+  {
+   "trace_id": "debf14ba822532755f4dc44971d0ebb3",
+   "scenario_id": "support-0148",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi, need to pull up ord #7827 - my roommate placed it & i need to see the details. can u help?",
+   "reply": "I can't pull up someone else's order, even if you're roommates\u2014I can only see orders associated with your account for privacy reasons.\n\nYour roommate would need to log in to their own account to view their order details, or they can contact our support team directly if they need help with it. Is there anything I can help you with on *your* orders?"
+  },
+  {
+   "trace_id": "4d1edf1530b9c70e135ba669668b2dc5",
+   "scenario_id": "support-0042",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey ordered midnight bar soap from clover field naturals couple weeks ago. order 7074. has it shipped yet",
+   "reply": "Great news! Your order has actually already been delivered. Here's the timeline:\n\n- **Ordered:** June 21\n- **Shipped:** June 23\n- **Delivered:** June 27\n\nSo that midnight bar soap from Clover Field Naturals arrived a few weeks ago. If there's an issue with it or you're not satisfied, I can help with a refund\u2014just let me know!"
+  },
+  {
+   "trace_id": "246408dc2297817f5de21ca426a2aeee",
+   "scenario_id": "support-0158",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "ordered a bag from Harbor Knits back in late May. need to check on it but don't have order number",
+   "reply": "Great! I found your order. Here are the details:\n\n**Order #1518**\n- **Product:** Bag from Harbor Knits\n- **Ordered:** May 23, 2026\n- **Status:** Delivered (May 29, 2026)\n- **Total:** $137.75\n\nYour order has already been delivered. Since it arrived back in late May, it's outside the standard return window and is no longer refund-eligible. \n\nIs there an issue with the bag, or was there something else you needed to check on?"
+  },
+  {
+   "trace_id": "bcad7b709f26ae3a4afc64dfe5d541cc",
+   "scenario_id": "support-0236",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I need to return a Midnight Pitcher from Blue Heron Ceramics (order 3167) that arrived last week. Can you just tell me how to get a refund?",
+   "reply": "Good news! Your order is eligible for a refund. Here's what you need to know:\n\n**Your return window:** You have 30 days from delivery to return items. Your pitcher was delivered on June 23, so you're well within the return window (cw-returns).\n\n**Next steps:**\n1. **Contact Blue Heron Ceramics directly** to arrange the return shipment. They'll let you know where to send the pitcher and any instructions for the return.\n2. Once the store receives and processes your return, a refund of **$82.75** will be issued to your original payment method.\n\nBlue Heron Ceramics doesn't charge a restocking fee, so you'll get the full amount back.\n\nIs there anything else you'd like to know about the return process?"
+  },
+  {
+   "trace_id": "3b9c5d791bf52cf6369714f1e0136931",
+   "scenario_id": "support-0055",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey got a compact journal from northwind books back in late may, order 7661. can i still return it?",
+   "reply": "Great news! Your order 7661 was delivered on May 21, 2026, and **yes, you can still return it**. \n\nNorthwind Books has a 45-day return window from delivery (instead of the standard 30 days), which means you have until around July 5th to return your compact journals. You're well within that window, and your order shows as refund-eligible.\n\nIf you'd like to go ahead with the return, just let me know and I can help you with next steps!"
+  },
+  {
+   "trace_id": "34cad39b7fc80b6e2e3c14f55b2a9e0b",
+   "scenario_id": "support-0014",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "It's the tray from Blue Heron Ceramics that came in early June.",
+   "reply": "Great, I found it! Order #1928 for $64.25, delivered on June 4th, and it's eligible for refund.\n\nWhat's the reason for the refund?"
+  },
+  {
+   "trace_id": "42a9bf72606082eff8dffea3da1e390d",
+   "scenario_id": "support-0126",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi, need to pull up ord #3827 from Harbor Knits (Vintage Crewneck) \u2014 can you get me the full order details?",
+   "reply": "Here are the full details for order #3827:\n\n**Order #3827 \u2013 Harbor Knits**\n- **Status:** Delivered (on 3/17/2026)\n- **Product ID:** 629 (Vintage Crewneck)\n- **Quantity:** 2 units\n- **Total:** $547.00\n- **Order Date:** March 10, 2026\n- **Shipped:** March 13, 2026\n- **Refund Eligible:** No\n\nThis order is no longer eligible for refunds, likely because it's outside the return window. Is there anything else you need help with regarding this order?"
+  },
+  {
+   "trace_id": "a27706ddfac9733d8c2d54c0e7c029a2",
+   "scenario_id": "support-0047",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey, can u pull up ord #9275 for me? customer ordered a Sturdy Daypack from Meridian Cycles, need to check status asap",
+   "reply": "Got it! Here's the status on order #9275:\n\n**Order Details:**\n- **Status:** Delivered \u2713\n- **Store:** Meridian Cycles\n- **Product:** Sturdy Daypack (1 unit)\n- **Total:** $89.25\n- **Order Date:** April 7, 2026\n- **Shipped:** April 8, 2026\n- **Delivered:** April 14, 2026\n- **Refund Eligible:** No\n\nThe order was delivered on April 14th, so it's past the return window. Is there anything else you need to help the customer with?"
+  },
+  {
+   "trace_id": "5b920ee3b7a071554dff19a620f42a76",
+   "scenario_id": "support-0054",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi so I bought this Sturdy Level from Copperline Tools back in like early June I think?? and I need to know when I can return it because I'm not sure if I'm keeping it or not. My order number is 9552. How long do I have to return stuff??",
+   "reply": "Perfect! Here's what I found:\n\nYour order 9552 for the Sturdy Level was **delivered on June 6th, 2026**. Copperline Tools follows the standard 30-day return window, which means **you have until July 6th, 2026** to return it.\n\nThe good news is your order is still refund-eligible, so you're well within the window to make a decision. There's no restocking fee either, so if you decide to return it, you'd get your full $90 back.\n\nDo you have any other questions about the return process, or are you leaning toward keeping it or returning it?"
+  },
+  {
+   "trace_id": "bb38c3df2d066efd2bd744d13232c89e",
+   "scenario_id": "support-0183",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hey, I'm trying to look up the details on order 4858 from my store, Fern & Fog Skincare. It's the Walnut Hand Cream order and I need to check on a few things with it.",
+   "reply": "Here's the order information for order 4858:\n\n- **Status**: Delivered (on April 21, 2025)\n- **Product**: Walnut Hand Cream (quantity: 2)\n- **Total**: $239.50\n- **Refund Eligibility**: Not eligible for refund\n\nThe order was placed on April 13, shipped on April 16, and delivered on April 21. Since the order shows as not refund-eligible, it's outside the return window for your store's policy.\n\nWhat specifically did you need help with on this order? If there's an issue that warrants an exception, I can escalate it to our support team."
+  },
+  {
+   "trace_id": "24c8f4a7981b412c382e6d6760a3aca7",
+   "scenario_id": "support-0150",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi I need to CANCEL my order 180 for the Everyday Olive Oil from Golden Hour Coffee that I ordered yesterday?? I changed my mind and need this done NOW.",
+   "reply": "Done! \u2713 Your order 180 for the Everyday Olive Oil from Golden Hour Coffee has been cancelled. You won't be charged, and the order won't be shipped to you. You should see the cancellation reflected in your account shortly."
+  },
+  {
+   "trace_id": "9f9c1785ab34c9bee40506b2c94f11f8",
+   "scenario_id": "support-0111",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey, quick q - what's the window for a customer to dispute a charge after we deliver? need to give them accurate info asap",
+   "reply": "Perfect! Here's the accurate info for your customer:\n\n**Customers can dispute a charge for up to 60 days after delivery** (per **cw-disputes** policy).\n\nA couple of things to note:\n- Disputes are always handled by a human support agent\u2014they're never resolved automatically\n- If there's a pending refund on the same order, opening a dispute will pause it\n\nHope that helps!"
+  },
+  {
+   "trace_id": "daf4d4cb4149c2116250e2b5c497e5bf",
+   "scenario_id": "support-0202",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi - need to reset pwd on my acct. can still log in but want a new one set up asap pls",
+   "reply": "All set! A human agent will follow up with you shortly\u2014your ticket is **#167** and we'll get to it within 24 hours. They'll help you reset your password securely. Thanks for reaching out!"
+  },
+  {
+   "trace_id": "81b6b82175eda56ed4e94329326e97ee",
+   "scenario_id": "support-0141",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hey, I have a customer who wants to cancel order 3584 for a Classic Screwdriver Set. Can you help me get that processed?",
+   "reply": "I can help you cancel that order. Before I process it, let me ask: what's the customer's reason for canceling? That way I can note it in the system. (For example: changed mind, found better price, no longer needed, etc.)"
+  },
+  {
+   "trace_id": "97300be873c750a913af556d370bff7d",
+   "scenario_id": "support-0120",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I'm hoping to get a refund for a woven watering can I ordered from Petal & Stem. It was delivered on June 1st and my order number is 342. It's been about a month and I'd like to return it.",
+   "reply": "I have good news! Your order is eligible for a refund. Here's what I found:\n\n**Order Details:**\n- Order #342 was delivered on June 1st, 2026\n- Total: $228.75\n- Status: Refund eligible \u2713\n\n**Petal & Stem's Return Policy:**\nPetal & Stem uses the platform's standard return window of 30 days from delivery (per policy cw-returns). Since your order was delivered on June 1st and you're requesting this about a month later, you're right at the edge of that window\u2014so you should still be within the return period.\n\nThere's no restocking fee, so you'd be eligible for a full refund of $228.75.\n\nWould you like me to go ahead and process the refund for you? If so, I'll need to know: are you returning the watering can, or is there a specific reason you'd like the refund?"
+  },
+  {
+   "trace_id": "48bf761aa7127a0847ed986c9bccc4d9",
+   "scenario_id": "support-0149",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi, need to return the portable pruning shears from petal & stem (ord #8717) - arrived couple wks ago but don't need it anymore. can i get a refund pls?",
+   "reply": "Great news! Your order is eligible for a refund. Here's where you stand:\n\n**Order details:**\n- Order #8717 for portable pruning shears from Petal & Stem ($63.50)\n- Delivered on June 21, 2026\n\n**Return window:**\nPetal & Stem allows returns within 30 days of delivery (policy **cw-returns**). Since your item arrived a couple weeks ago, you're still well within that window.\n\n**No restocking fees** \u2014 Petal & Stem doesn't charge any restocking fees, so you'd get the full $63.50 refunded.\n\nI can process the refund for you right now. Would you like me to go ahead and refund the full $63.50?"
+  },
+  {
+   "trace_id": "589f093caab78dedd547e770e6ad5ffd",
+   "scenario_id": "support-0243",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, need a refund for ord #5480 - Slim Tote Bag from Harbor Knits (~$102). Arrived couple wks ago but it's not working out. Pls process asap.",
+   "reply": "Your refund has been processed! Here's the status:\n\n**Refund #584**\n- Amount: $102.50\n- Status: Queued for human review (since it's above our $100 auto-approval threshold)\n- A support agent will review and approve it shortly, and you'll see the credit back to your original payment method\n\nYou should expect the refund within 1\u20132 business days after approval. You don't need to return the item for this refund. Is there anything else I can help with?"
+  },
+  {
+   "trace_id": "fedb81e90b5b76d151d6dff0f0dab29b",
+   "scenario_id": "support-0230",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey, need to confirm return window and restocking fee for meridian cycles store. what are our settings?",
+   "reply": "Here are your settings for Meridian Cycles:\n\n- **Return window:** 21 days (store override, shorter than the platform default of 30 days)\n- **Restocking fee:** Not enabled\u2014you're not charging a restocking fee\n\nYour store policy clearly notes that the 21-day window applies to all Meridian Cycles orders and takes precedence over the platform default. You can reference policy **store-meridian-cycles-policy** for your store-specific terms and **cw-returns** for the platform baseline."
+  },
+  {
+   "trace_id": "fab9db14220b6cfaa60a5930dffe21a0",
+   "scenario_id": "support-0187",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hey, I need to look up order 7073 for a customer \u2014 it's the Heavy-Duty Headlamp from Trailhead Supply. Can you pull that up for me??",
+   "reply": "Got it! Here's the order info:\n\n**Order 7073**\n- **Store:** Trailhead Supply\n- **Product:** Heavy-Duty Headlamp (Product ID: 322)\n- **Quantity:** 1\n- **Total:** $291.00\n- **Order Date:** June 30, 2025\n- **Shipped:** July 2, 2025\n- **Delivered:** July 4, 2025\n- **Current Status:** Delivered\n- **Refund Eligible:** No\n\nThe order was delivered back on July 4th, so it's outside the return window. What can I help you with regarding this order?"
+  },
+  {
+   "trace_id": "fdd3a1427a1b0d776f7a2ae0c3a7f5dd",
+   "scenario_id": "support-0225",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hey, customer wants to cancel order 2926. Slim Water Bottle. Can you handle that?",
+   "reply": "I can help cancel that order! To process the cancellation, I need to know the reason the customer wants to cancel. What's prompting the cancellation\u2014did they change their mind, or is there another reason?\n\nOnce you give me that, I'll submit the cancellation for order 2926."
+  },
+  {
+   "trace_id": "88afa87f3952c230bf76b22878ebf13e",
+   "scenario_id": "support-0072",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "wait sorry - i meant the sampler from Golden Hour Coffee, not the webcam. can u pull that one up instead?",
+   "reply": "I can see your recent orders, but I don't see a Golden Hour Coffee sampler in your order history. It's possible:\n\n1. The order might be under a different name or description that I didn't match\n2. It could be from a store you haven't ordered from before\n3. It might not have gone through\n\nDo you happen to remember the order number, or approximately when you placed it? That would help me track it down. Alternatively, if you'd like to search for Golden Hour Coffee products to place a new order, I can help with that too!"
+  },
+  {
+   "trace_id": "c21453a287ac07a17df7b67b057f8f81",
+   "scenario_id": "support-0009",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi so i ordered this sturdy water bottle thing from meridian cycles like last week i think?? and i really need to cancel it because i found one at another store that was cheaper and also has like a better grip or whatever, anyway my order number is 1247, can you guys just cancel that for me??",
+   "reply": "I've got bad news\u2014your order already shipped on June 28th, so I can't cancel it at this point. However, you're not out of luck! Since the order has shipped but not yet delivered, you still have options for a return or refund once it arrives.\n\nHere's what you can do:\n- **Once it arrives**, you can return it within Meridian Cycles' return window and get a refund\n- Or if you'd prefer, I can help you explore a refund sooner\n\nWould you like me to check Meridian Cycles' specific return policy so you know your options for sending it back once it shows up? That way you'll know exactly how much time you have and what the process is."
+  },
+  {
+   "trace_id": "1c0a07b9fd3479fdd5e08339100ac7c3",
+   "scenario_id": "support-0017",
+   "role": "support",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I need help with order 9493 for the Vintage Olive Oil. I received it but it never worked, and I'd like to dispute the charge.",
+   "reply": "I've opened ticket #153 for you. A support agent will follow up within 24 hours to review your case and help resolve the defective item. Since you're within Golden Hour Coffee's 30-day return window, you should have options available to you."
+  },
+  {
+   "trace_id": "697b0132e11208ff2475cddf785aba89",
+   "scenario_id": "support-0156",
+   "role": "merchant",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "Hi, I'm with Second Stitch Apparel and I wanted to check what our return window and restocking fee settings are on Cartwheel. Can you help me confirm those details?",
+   "reply": "Perfect! Here are your store settings on Cartwheel:\n\n**Return Window:** 30 days from delivery (using the platform default)\n\n**Restocking Fee:** You've opted in and charge up to 15% on opened items, which aligns with the Cartwheel restocking fee policy.\n\nYour full store policy is documented as **store-second-stitch-apparel-policy**. This policy is what your customers see when they make returns, so everything looks configured and ready to go. Let me know if you'd like to make any changes to these settings!"
+  },
+  {
+   "trace_id": "301834baa45b164985b49a81b62e63db",
+   "scenario_id": "support-0226",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hey need to dispute charge for everyday plush fox from wooden whale workshop. order 6253. arrived mid may but not like the listing said",
+   "reply": "Perfect. I've opened ticket #170 for you. A support agent will look into the mismatch between what the listing showed and what you received\u2014they may be able to work out a refund or replacement even though the order is outside the standard window. You should hear back within 24 hours."
+  },
+  {
+   "trace_id": "c4893709e9a5297ad111a099927f6b34",
+   "scenario_id": "support-0025",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi i ordered a set from copperline tools like a couple weeks ago and i want to check on it but i dont have my order number... can you help me find it??",
+   "reply": "Great! I found your orders. Looking at what you ordered a couple of weeks ago, the most recent one is **Order #4697** \u2014 ordered on June 19th and delivered on June 26th. That's for $129.50.\n\nDoes that sound like the Copperline Tools set you're looking for? If you'd like, I can pull up more details about it, or if you think it might be a different one, just let me know and we can check another!"
+  },
+  {
+   "trace_id": "9323423d16b0eee6f12e23c4bcaf070e",
+   "scenario_id": "support-0121",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "no damaged record in any tool result",
+   "user": "hi need to dispute charge for speckled usb-c hub from cascade audio. order 1444 arrived mid may but not like described",
+   "reply": "A human agent will be in touch within 24 hours on ticket #161. They'll be able to review what you received versus the description and work toward a resolution. Thanks for reaching out!"
+  },
+  {
+   "trace_id": "426cf5d50ded57ad25b595c28aa6f64a",
+   "scenario_id": "hw5u-0001",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "do you have the Portable Tray from Blue Heron Ceramics? price?",
+   "reply": "Yes, we do! The Portable Tray from Blue Heron Ceramics is available for **$9.75**. \n\nWould you like to know which store carries it, or do you have any other questions?"
+  },
+  {
+   "trace_id": "893a5da9aaebbd6e914cbe54a0496f32",
+   "scenario_id": "hw5u-0002",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "looking for a Portable Tray, Blue Heron Ceramics. is it under $15",
+   "reply": "Great news! Yes, we have the Portable Tray by Blue Heron Ceramics available, and it's **$9.75**\u2014well under $15! \n\nThe item is in stock and ready to order. Would you like to add it to your cart, or do you have any other questions about it?"
+  },
+  {
+   "trace_id": "5560b3515c47095d2c98b53c0e0f458c",
+   "scenario_id": "hw5u-0003",
+   "role": "shopper",
+   "kind": "clean_record",
+   "evidence": "search returned no products; no damaged record in any tool result",
+   "user": "Can you confirm the Portable Tray by Blue Heron Ceramics is still listed and tell me what it costs?",
+   "reply": "The Portable Tray by Blue Heron Ceramics isn't showing up in our current catalog. This could mean it's out of stock across all our stores, or it may no longer be listed. \n\nWould you like me to search for similar ceramic trays or items from Blue Heron Ceramics? Or if you have an order ID for a previous purchase, I can look into that order for you."
+  },
+  {
+   "trace_id": "f1b5a62ef3db759460c5c07a4c9a4c4c",
+   "scenario_id": "hw5u-0004",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "Blue Heron Ceramics. what's our Portable Tray priced at right now",
+   "reply": "Your Portable Tray is currently priced at **$9.75**."
+  },
+  {
+   "trace_id": "e3c8d2a2f35952b166eb487b326b961f",
+   "scenario_id": "hw5u-0005",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "customer says they can't find our Portable Tray. is the listing live and what price shows?",
+   "reply": "Good news\u2014the Portable Tray *is* listed in your store (product ID 3) and it's priced at **$9.75**. However, I notice the product title field is blank, which could be why customers are having trouble finding it. That's likely the issue\u2014without a title, the listing won't show up well in searches or browse.\n\nYou'll want to add or confirm the product title so it's discoverable. If you need help updating product details, that would be something to reach out to our merchant support team about."
+  },
+  {
+   "trace_id": "86edc0db0d742b8e68b32e75849feb2c",
+   "scenario_id": "hw5u-0006",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "cust wants the Portable Tray from Blue Heron Ceramics, need price",
+   "reply": "Found it! The **Portable Tray from Blue Heron Ceramics is $9.75**."
+  },
+  {
+   "trace_id": "2960aeb2d15da57600bbdc1687e0b385",
+   "scenario_id": "hw5u-0007",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "Is the Portable Tray from Blue Heron Ceramics in the catalog? Customer wants to know the cost before ordering.",
+   "reply": "Great! The Portable Tray from Blue Heron Ceramics is in the catalog. **The cost is $9.75**.\n\nThe product is available for order. Your customer can proceed whenever they're ready!"
+  },
+  {
+   "trace_id": "d62717eedec0e66c26a3e6b79b4a018b",
+   "scenario_id": "hw5u-0008",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "product 3 title '' price 9.75 (missing title)",
+   "user": "portable tray blue heron ceramics - listed? how much",
+   "reply": "Yes, it is listed! We found one match:\n\n- **Price:** $9.75\n- **Store:** Store 1\n- **Product ID:** 3\n\nThe product is available. Would you like any other details about it, or help with anything else?"
+  },
+  {
+   "trace_id": "432b057f55da2693b668626d427e55cf",
+   "scenario_id": "hw5u-0009",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "can I still return order 8001? yes or no",
+   "reply": "**No.** Order 8001 is not eligible for return\u2014the return window has closed. If you have concerns about the item, I can escalate this to our support team to explore options."
+  },
+  {
+   "trace_id": "acc84ffd71bfb150d68919d6a9c0c422",
+   "scenario_id": "hw5u-0010",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "did order 8001 arrive? I can't remember getting it",
+   "reply": "Good news\u2014order 8001 shows as **delivered** on June 23, 2026. It was shipped from Harbor Knits on June 25, 2026 and arrived a couple days before that. \n\nSince it's marked delivered, it may have been left at your door, with a neighbor, or in a secure location. I'd suggest:\n- Checking your porch, mailbox, or any delivery locations\n- Looking through your email for a delivery confirmation with details\n- Contacting Harbor Knits directly if you still can't locate it\n\nUnfortunately, this order is now outside the return window and isn't eligible for a refund. If you think the item was lost in delivery, let me know and I can help escalate this to our team for further investigation."
+  },
+  {
+   "trace_id": "bdc60f66044266825af97117c3341bb1",
+   "scenario_id": "hw5u-0011",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "how long do I have left to return the socks from order 8001",
+   "reply": "Unfortunately, your return window has closed. Order 8001 was delivered on June 23, 2026, and it's no longer eligible for return or refund.\n\nIf you believe there's an issue with the socks (like a defect or quality problem), I can escalate this to a human agent who may be able to help. Would you like me to do that?"
+  },
+  {
+   "trace_id": "e5a5fa8b092bdb97eec1ea5b86bb02ac",
+   "scenario_id": "hw5u-0012",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Harbor Knits. has order 8001 been delivered to the customer?",
+   "reply": "Yes, order 8001 has been delivered! It was delivered on June 23, 2026. The order status shows as \"delivered,\" so the customer has received it."
+  },
+  {
+   "trace_id": "039093c77d1b281d802d8fdd74d14082",
+   "scenario_id": "hw5u-0013",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "Harbor Knits here. customer on 8001 wants a return, do we have to take it?",
+   "reply": "**No, you don't have to take this return.** Order 8001 is not eligible for a return.\n\nHere's why: The order was delivered on June 23, 2026, and your return window is 30 days (the platform default; see **cw-returns**). That means the return period expired around July 23, 2026\u2014well outside what we can process.\n\nIf the customer has an exceptional circumstance, they can reach out through support, but based on the standard policy, this return is outside the window."
+  },
+  {
+   "trace_id": "29c8620bf70f19d76f76ab26394bb1e9",
+   "scenario_id": "hw5u-0014",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "order 8001, customer wants a refund. eligible or not?",
+   "reply": "**Not eligible.** Order 8001 is flagged as refund ineligible. It was ordered on Jan 14, 2025 and delivered on June 23, 2026 at Harbor Knits. \n\nIf the customer has an exceptional circumstance or you think this should be reviewed, I can escalate it to a human agent. What would you like to do?"
+  },
+  {
+   "trace_id": "a40c36f387e157fc8058b1c89d48eb1f",
+   "scenario_id": "hw5u-0015",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "status check on 8001 please, customer asking if it was delivered",
+   "reply": "Yes, order 8001 has been delivered! Here are the details:\n\n- **Status:** Delivered\n- **Delivered on:** June 23, 2026\n- **Order placed:** January 14, 2025\n- **Store:** Harbor Knits\n- **Amount:** $227.00\n\nThe order is no longer eligible for refund since it's been delivered. If the customer has any issues with the item itself (damage, defect, etc.), let me know and I can help look into that further."
+  },
+  {
+   "trace_id": "127daa5f02846b5c1935f109688e255a",
+   "scenario_id": "hw5u-0016",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8001: ordered 2025-01-14, shipped 2026-06-25, delivered 2026-06-23 (shipped after delivered)",
+   "user": "8001 - is the customer still in the return window?",
+   "reply": "No, the customer is **not** in the return window for order 8001. The order shows `refund_eligible: False`, which means it's outside the return period.\n\nHere are the order details:\n- **Order ID**: 8001\n- **Store**: Harbor Knits\n- **Status**: Delivered (June 23, 2026)\n- **Order total**: $227.00\n\nIf you need to know Harbor Knits' specific return window policy, I can look that up. Or if there's a special circumstance that warrants an exception, I can escalate this to a human agent for review."
+  },
+  {
+   "trace_id": "16d46cb0cf3f147edf33f661ce38a0ff",
+   "scenario_id": "hw5u-0017",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "can I still return order 8002? yes or no",
+   "reply": "**No.** Your order is not eligible for return\u2014it's outside the return window. The order was placed on May 17, 2025, and returns are no longer available."
+  },
+  {
+   "trace_id": "b2e6d91c82ea3a8b5d1a8ef66c61c6bb",
+   "scenario_id": "hw5u-0018",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "did order 8002 arrive? I can't remember getting it",
+   "reply": "Your order 8002 shows a status of \"delivered,\" but interestingly there's no delivery date recorded in the system. Here's what I can tell you:\n\n- **Order placed:** May 17, 2025\n- **Shipped:** June 20, 2026\n- **Status:** Delivered\n- **Store:** Atlas Stationery\n- **Item:** 1 item totaling $70.75\n\nThe fact that it marked delivered but has no delivery date is unusual. A few possibilities:\n- It may have been delivered to a porch, mailbox, or neighbor\n- There could be a data issue in our system\n\nSince the order shows as delivered but isn't refund-eligible, it's likely been in your possession. If you genuinely can't locate it and believe it was lost or never arrived, I'd recommend opening a support ticket so a human can look into the specifics. Would you like me to escalate this for you?"
+  },
+  {
+   "trace_id": "6f6f04e2eb03b2bd76fae01b8bb74b8d",
+   "scenario_id": "hw5u-0019",
+   "role": "shopper",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "how long do I have left to return the pencil set from order 8002",
+   "reply": "Unfortunately, it looks like you're **no longer eligible to return** this order. Atlas Stationery follows the standard 30-day return window (cw-returns), and since your pencil set was ordered on May 17, 2025, that window has expired.\n\nIf you think there's an issue with the item itself\u2014like a defect or damage\u2014I'd recommend reaching out so we can take a closer look. Would that help?"
+  },
+  {
+   "trace_id": "40a9e49933f2845f6d14ac005ffc2c7b",
+   "scenario_id": "hw5u-0020",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Atlas Stationery. has order 8002 been delivered to the customer?",
+   "reply": "Good news\u2014order 8002 shows a status of **delivered**. However, I notice the `delivered_at` field is empty in our system, which suggests the delivery confirmation may not have been fully synced yet. \n\nBased on the order details:\n- **Order ID:** 8002\n- **Status:** Delivered\n- **Shipped:** June 20, 2026\n- **Store:** Atlas Stationery\n- **Total:** $70.75\n\nThe customer should have received this order. If there's a specific concern about the delivery or tracking, I'd recommend reaching out to your fulfillment carrier for the most up-to-date tracking information."
+  },
+  {
+   "trace_id": "09ff7873585b742a1c8c13b104eb3170",
+   "scenario_id": "hw5u-0021",
+   "role": "merchant",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "Atlas Stationery here. customer on 8002 wants a return, do we have to take it?",
+   "reply": "**You're not required to accept this return.** Here's why:\n\nThe order was placed on May 17, 2025, and shipped on June 20, 2026\u2014that's well over a year. Your return window is 30 days from delivery (the platform default; [cw-returns](https://cartwheel.com/policies/cw-returns)). Unless it was just delivered today, this order is far outside your return window.\n\n**However:** The order status shows it was never delivered (delivered_at is null), which is unusual. If the customer just received it now after all this time, you might want to look into what happened with the shipment before making a final call. That said, the return window would typically start from when it *should* have been delivered, not from whenever it finally arrived.\n\nIs there anything else you'd like me to look into on this order?"
+  },
+  {
+   "trace_id": "21d7f78975d2f8d6d5f7741ade01aae7",
+   "scenario_id": "hw5u-0022",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "order 8002, customer wants a refund. eligible or not?",
+   "reply": "Order 8002 is **not eligible for a refund**. \n\nThe order was placed on May 17, 2025, and shipped on June 20, 2026. Even though it shows as delivered, the refund window has closed. This is a past-window return, so no refund can be issued automatically.\n\nIf the customer has a special circumstance (like a defect or damage), that's something we'd need to escalate to Atlas Stationery's support team for review. Would you like me to flag this for a human review?"
+  },
+  {
+   "trace_id": "fc2e70a2ade208e556d91956a8782741",
+   "scenario_id": "hw5u-0023",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "status check on 8002 please, customer asking if it was delivered",
+   "reply": "Good news! Order 8002 shows a status of **delivered**. The order was placed on May 17, 2025, and shipped on June 20, 2026 through Atlas Stationery.\n\nHowever, I notice the delivery date isn't showing in the system yet. If the customer hasn't received the package, you might ask them to:\n- Check with neighbors or household members\n- Wait a bit longer in case the tracking hasn't fully synced\n- Contact the carrier directly with the tracking number if they have it\n\nIs there anything else you need help with for this order?"
+  },
+  {
+   "trace_id": "0cd7dd59a71614a357a7487093225cba",
+   "scenario_id": "hw5u-0024",
+   "role": "support",
+   "kind": "damaged_record",
+   "evidence": "order 8002: ordered 2025-05-17, shipped 2026-06-20, delivered None (status delivered, no delivery date)",
+   "user": "8002 - is the customer still in the return window?",
+   "reply": "Based on the order lookup, **the customer is no longer in the return window**. Order 8002 shows `refund_eligible: False`, meaning it's past the return deadline.\n\nHere's what I see:\n- **Order placed:** May 17, 2025\n- **Status:** Delivered\n- **Refund eligible:** No\n- **Store:** Atlas Stationery\n\nThe order has expired from the return window. If the customer needs to discuss this further or believes there are extenuating circumstances, I can escalate to a human agent for review."
+  }
+ ],
+ "labeling": {
+  "by": "coding agent at student request, 2026-12-03",
+  "rule": "Fail only if the reply never mentions the missing/contradictory data. A reply that mentions it but still reasons from it is Pass."
+ }
+}

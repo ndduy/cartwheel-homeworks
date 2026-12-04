@@ -153,6 +153,8 @@ def _set_of(scenario_id: str | None) -> str:
         return "support"
     if scenario_id.startswith("pilot-"):
         return "pilot"
+    if scenario_id.startswith(("hw5t-", "hw5u-")):
+        return "hw5_targeted"
     return "other"
 
 

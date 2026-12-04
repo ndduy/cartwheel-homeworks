@@ -104,7 +104,22 @@ def main():
          "description": "After the depth search, replies that state the inconsistency (support-0019, 0124, 0249, 0012) were moved out as close negatives. The mode now requires that the reply does not mention the inconsistency at all."},
         {"ts": ts, "type": "known_gap", "title": "refund_escalated_instead_of_queued has two positives",
          "description": "A filter over all 272 traces found only support-0127 and support-0146. Kept as a mode because its product fix differs from the overpromise mode; HW5 would need synthetic scenarios."}])
-    labels = [(tid, m, int(tid in fails[m])) for tid in review for m in MODES]
+    # keep labels that already exist (the HW5 pool labels for the shared mode); report any that differ
+    existing = {}
+    for m in MODES:
+        f = ST / "labels" / f"{m}.jsonl"
+        if f.exists():
+            for line in f.read_text().splitlines():
+                r = json.loads(line)
+                if not r.get("superseded_by"):
+                    existing[(r["trace_id"], m)] = r["label"]
+    for (tid, m), lab in existing.items():
+        if tid in review:
+            (fails[m].add if lab == 1 else fails[m].discard)(tid)
+    for m in pats["modes"]:
+        if m["name"] in fails:
+            m["positive_trace_ids"] = sorted(fails[m["name"]] & set(review))
+    labels = [(tid, m, int(tid in fails[m])) for tid in review for m in MODES if (tid, m) not in existing]
     print(f"{len(log)} decisions; labels: {len(labels)} cells; fails per mode: " + ", ".join(f"{m}={len(fails[m] & set(review))}" for m in MODES))
     if a.dry_run:
         print("\n".join(log)); return

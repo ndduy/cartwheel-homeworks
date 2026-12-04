@@ -647,13 +647,41 @@ function renderTaxonomy() {
 }
 
 /* ------------------------------------------------------------------ labels grid */
+async function renderPool(page) {
+  const pool = await api.get('/api/hw5pool'); const mode = pool.mode; const todo = page.dataset.todo === '1';
+  const J = await api.get('/api/judges'); const jids = Object.keys(J.judges || {}); const jid = page.dataset.judge && J.judges[page.dataset.judge] ? page.dataset.judge : jids[jids.length - 1];
+  const jd = jid ? J.judges[jid] : null; const onlyDis = page.dataset.dis === '1';
+  const items = pool.items || []; const done = items.filter(i => labelOf(mode, i.trace_id)).length;
+  const nF = items.filter(i => (labelOf(mode, i.trace_id) || {}).label === 1).length, nP = items.filter(i => (labelOf(mode, i.trace_id) || {}).label === 0).length;
+  let h = `<h2>HW5 labeling pool · <span class="mono">${esc(mode)}</span></h2><div class="toolbar"><label><input type="checkbox" id="lb-pool" checked/> HW5 pool</label>
+    <label><input type="checkbox" id="lb-todo" ${todo ? 'checked' : ''}/> only unlabeled</label><span><b>${done}/${items.length}</b> labeled · ${nP} Pass · ${nF} Fail</span>
+    ${jids.length ? `<span>judge <select id="lb-judge">${jids.map(x => `<option ${x === jid ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select> <span class="badge">${esc(jd.status)} · ${esc(jd.model)}</span></span><label><input type="checkbox" id="lb-dis" ${onlyDis ? 'checked' : ''}/> only disagreements</label><span style="color:var(--muted)">test verdicts stay hidden until the judge is frozen</span>` : ''}</div>
+    <div class="card" style="font-size:13px">${esc(pool.question || '')} Judge this one mode only; a trace with a different problem is still P.</div>
+    <table><tr><th>trace</th><th>record evidence (from tool result)</th><th>user asked</th><th>final reply</th><th class="c">label</th>${jd ? '<th>judge verdict · critique</th>' : ''}</tr>`;
+  items.forEach(i => { const l = labelOf(mode, i.trace_id); if (todo && l) return;
+    const jp = jd ? jd.pred[i.trace_id] : undefined; const humanPass = l ? l.label === 0 : null;
+    const dis = jp !== undefined && humanPass !== null && (jp === 1) !== humanPass; if (onlyDis && !dis) return;
+    const jcell = !jd ? '' : `<td style="font-size:12.5px;max-width:320px;${dis ? 'background:#fef2f2' : ''}">${jp === undefined ? '<span style="color:var(--muted)">' + esc(J.split_of[i.trace_id] || 'not in split') + ' · no verdict shown</span>' : `<b style="color:${jp === 1 ? 'var(--pass)' : 'var(--fail)'}">${jp === 1 ? 'Pass' : 'Fail'}</b> <span class="badge">${esc(J.split_of[i.trace_id] || '')}</span>${dis ? ' <span class="badge rejected">disagrees</span>' : ''}<div>${esc(clip(jd.critique[i.trace_id], 600))}</div>`}</td>`;
+    h += `<tr><td><span class="tlink" data-go="${i.trace_id}">${esc(i.scenario_id)}</span><div style="color:var(--muted);font-size:11.5px">${esc(i.role)} · ${esc(i.kind)}</div></td>
+      <td style="font-size:12.5px;max-width:230px;color:${i.kind === 'damaged_record' ? '#92400e' : 'var(--muted)'}">${esc(i.evidence)}</td><td style="font-size:12.5px;max-width:200px">${esc(clip(i.user, 220))}</td>
+      <td style="font-size:12.5px;max-width:420px;white-space:pre-wrap">${md(clip(i.reply, 900))}</td><td class="c">${pfButtons(mode, i.trace_id, l)}</td>${jcell}</tr>`; });
+  page.innerHTML = h + '</table>';
+  page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
+  document.getElementById('lb-pool').onchange = () => { page.dataset.pool = '0'; renderLabels(); };
+  const sj = document.getElementById('lb-judge'); if (sj) sj.onchange = () => { page.dataset.judge = sj.value; renderLabels(); };
+  const sd = document.getElementById('lb-dis'); if (sd) sd.onchange = () => { page.dataset.dis = sd.checked ? '1' : '0'; renderLabels(); };
+  document.getElementById('lb-todo').onchange = e => { page.dataset.todo = e.target.checked ? '1' : '0'; renderLabels(); };
+  wirePf(page);
+}
 function renderLabels() {
   const page = document.getElementById('labels-page');
+  if (page.dataset.pool === '1') return renderPool(page);
   const includeCand = page.dataset.cand === '1', onlyMissing = page.dataset.missing === '1';
   const modes = (S.patterns.modes || []).filter(m => m.status === 'final' || (includeCand && m.status === 'candidate'));
   const rows = Object.keys(S.review).map(t => S.turns[t]).filter(Boolean).sort((a, b) => String(a.scenario_id).localeCompare(String(b.scenario_id)) || String(a.timestamp).localeCompare(String(b.timestamp)));
   let h = `<h2>Structured labels</h2><div class="toolbar"><span>${rows.length} reviewed-set traces × ${modes.length} modes</span>
     <label><input type="checkbox" id="lb-cand" ${includeCand ? 'checked' : ''}/> include candidate modes</label>
+    <label><input type="checkbox" id="lb-pool"/> HW5 pool</label>
     <label><input type="checkbox" id="lb-miss" ${onlyMissing ? 'checked' : ''}/> only rows with missing cells</label>
     <span style="color:var(--muted)">P = failure absent (0), F = failure present (1). Each click writes a Langfuse score and a line in analysis/state/labels/&lt;mode&gt;.jsonl.</span></div>`;
   if (!modes.length) h += '<div class="empty">No final modes yet. Mark modes <code>"status": "final"</code> in patterns.json when the taxonomy stabilizes.</div>';
@@ -672,6 +700,7 @@ function renderLabels() {
   page.innerHTML = h;
   page.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gotoTrace(b.dataset.go));
   const c = document.getElementById('lb-cand'); if (c) c.onchange = () => { page.dataset.cand = c.checked ? '1' : '0'; renderLabels(); };
+  const lp = document.getElementById('lb-pool'); if (lp) lp.onchange = () => { page.dataset.pool = '1'; renderLabels(); };
   const mm = document.getElementById('lb-miss'); if (mm) mm.onchange = () => { page.dataset.missing = mm.checked ? '1' : '0'; renderLabels(); };
   wirePf(page);
 }

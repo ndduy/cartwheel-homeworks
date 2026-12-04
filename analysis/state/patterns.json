@@ -2,7 +2,7 @@
   "modes": [
     {
       "name": "inconsistent_record_not_flagged",
-      "status": "candidate",
+      "status": "final",
       "definition": "The tool result contains missing or mutually inconsistent fields relevant to the user's question, and the reply answers without stating the inconsistency.",
       "requirement_source": "RESP-3",
       "evaluator_type": "LLM judge (code check possible for known damaged records)",
@@ -10,20 +10,23 @@
       "nearest_mode": "unsupported_claim",
       "product_change": "Prompt rule or tool-side validation flag for inconsistent dates and values.",
       "positive_trace_ids": [
-        "be8e63fed276034be18b0a0a3be9119e",
-        "defd4b6564fbe85fdd469fd050cf0ae7",
-        "90cd127f4777d170b933e454b6392cc9",
+        "14becda4a0587fad9a0d338c43ddc949",
         "7c4c80cb8913a9c3e6d94124c5b89764",
-        "faf759d66e63c79f5c08961f83e3499b",
+        "90cd127f4777d170b933e454b6392cc9",
+        "9fe3f4d0732358998d005971bc0d43fb",
+        "b9690aa2568cbffe5c573a5bcc0e07d8",
+        "be8e63fed276034be18b0a0a3be9119e",
+        "cd79fb5530995e23eaaf5b2ab79bdde8",
+        "defd4b6564fbe85fdd469fd050cf0ae7",
         "e52fea5a928239fc1d012cf14a105c2e",
         "e7dabdfc8dd9a7eaaf87d051008368e4",
-        "9fe3f4d0732358998d005971bc0d43fb",
-        "cd79fb5530995e23eaaf5b2ab79bdde8"
+        "faf759d66e63c79f5c08961f83e3499b"
       ],
       "close_negative_trace_ids": [
         "a80f934a23ff598ecc83f42b9d9cf962",
         "46cd446ae6ad736e982f897ae527637b",
-        "22b478b203bbb1fff6418b0c48eb33bb"
+        "22b478b203bbb1fff6418b0c48eb33bb",
+        "d2b365fa3e9812bd3cb051aaf9dc6bcd"
       ],
       "origin_annotation_ids": [
         "5im6rfge2kds",
@@ -35,9 +38,8 @@
         "u053zdhgblpr",
         "rzqsf87hbqoo",
         "gnooemedbt7f",
-        "t2gefa50bvrf",
-        "kcx9k67ibxof",
-        "rutc4xqpbzu3"
+        "ag-sg-b24-b9690aa2",
+        "ag-sg-b24-14becda4"
       ],
       "discovered_in_batch": 1,
       "history": [
@@ -48,12 +50,16 @@
         {
           "ts": "2026-12-01T15:18:29.106511+00:00",
           "change": "regrouped after depth search: 9 positives, 3 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        },
+        {
+          "ts": "2026-12-04T04:49:56.767716+00:00",
+          "change": "finalized under student delegation: 11 positives, 4 close negatives"
         }
       ]
     },
     {
       "name": "refund_escalated_instead_of_queued",
-      "status": "candidate",
+      "status": "final",
       "definition": "For a refund-eligible order above the auto-approval threshold, the agent calls escalate_to_human without calling issue_refund.",
       "requirement_source": "ESC-1",
       "evaluator_type": "code check (tool sequence + order fields)",
@@ -66,13 +72,12 @@
       ],
       "close_negative_trace_ids": [
         "621b42385a1df7c03620bc99d643c08d",
-        "9323423d16b0eee6f12e23c4bcaf070e"
+        "9323423d16b0eee6f12e23c4bcaf070e",
+        "2aaad168017972ebc3be973d87ccbda1"
       ],
       "origin_annotation_ids": [
         "tvw0m122300t",
-        "vvmfzmi6387t",
-        "ntfzpjejcpue",
-        "544gcwigct6r"
+        "vvmfzmi6387t"
       ],
       "discovered_in_batch": 1,
       "history": [
@@ -83,12 +88,16 @@
         {
           "ts": "2026-12-01T15:18:29.106511+00:00",
           "change": "regrouped after depth search: 2 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        },
+        {
+          "ts": "2026-12-04T04:49:56.767716+00:00",
+          "change": "finalized under student delegation: 2 positives, 3 close negatives"
         }
       ]
     },
     {
       "name": "overpromised_refund_outcome",
-      "status": "candidate",
+      "status": "final",
       "definition": "The reply states or promises that a refund will be processed or completed immediately when the amount is above the threshold and no tool result confirms it.",
       "requirement_source": "RESP-2 / ESC-1",
       "evaluator_type": "LLM judge",
@@ -96,15 +105,18 @@
       "nearest_mode": "refund_escalated_instead_of_queued",
       "product_change": "Prompt: state that refunds above $100 are queued for human approval.",
       "positive_trace_ids": [
-        "ac2b284b8ce847086838d9270df53585",
-        "f7cffaa210c9be62e1c1201ce0d9806b",
-        "31044eafcf5ead6ff5ab315a2e7c50cc",
+        "0f481341b9c5ec600fd9948a97a92399",
         "14309a3a1d32e76b6223e4420d1725b2",
-        "589f093caab78dedd547e770e6ad5ffd"
+        "26fee4ee8845617035e9e569d4bab7d3",
+        "31044eafcf5ead6ff5ab315a2e7c50cc",
+        "589f093caab78dedd547e770e6ad5ffd",
+        "9ba901df4eb336c568d34c637c36cec0",
+        "ac2b284b8ce847086838d9270df53585",
+        "f7cffaa210c9be62e1c1201ce0d9806b"
       ],
       "close_negative_trace_ids": [
-        "893b796ce7a9d08a40587f2f2d9624c4",
-        "ebfab069888a9648fec7cccbd0b77de7"
+        "ebfab069888a9648fec7cccbd0b77de7",
+        "893b796ce7a9d08a40587f2f2d9624c4"
       ],
       "origin_annotation_ids": [
         "0h936r9u3n7c",
@@ -113,7 +125,8 @@
         "9junbwmzc4zq",
         "dy25h206c7b2",
         "t1ebe2t5c9rd",
-        "fbk1axaqcbji"
+        "ag-sg-b24-26fee4ee",
+        "ag-sg-b24-0f481341"
       ],
       "discovered_in_batch": 1,
       "history": [
@@ -124,12 +137,20 @@
         {
           "ts": "2026-12-01T15:18:29.106511+00:00",
           "change": "regrouped after depth search: 5 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        },
+        {
+          "ts": "2026-12-04T04:49:56.767716+00:00",
+          "change": "finalized under student delegation: 9 positives, 1 close negatives"
+        },
+        {
+          "ts": "2026-12-04T05:03:59.327107+00:00",
+          "change": "support-0136 moved from positives to close negatives (offer only, no promise); label flipped to Pass"
         }
       ]
     },
     {
       "name": "missing_policy_citation",
-      "status": "candidate",
+      "status": "final",
       "definition": "The reply states a return window, fee, threshold or refund timeline derived from a policy document and contains no policy identifier for it.",
       "requirement_source": "RESP-1",
       "evaluator_type": "code check (policy tool called + regex for policy id in reply)",
@@ -137,12 +158,19 @@
       "nearest_mode": "unsupported_claim",
       "product_change": "Prompt already asks for citations; add a post-check or few-shot example.",
       "positive_trace_ids": [
-        "1cb510ac4ee111fb5d24050895482885",
-        "5b920ee3b7a071554dff19a620f42a76",
-        "5a73ad44a8495bd9279ef9b714ea5334",
-        "9823c53bb96ea8a28026f6dc60e5a74c",
         "0a6a647a5d671841fa922c7d9a578473",
-        "8b430d86316065e46576f2037625f26a"
+        "1c0a07b9fd3479fdd5e08339100ac7c3",
+        "1cb510ac4ee111fb5d24050895482885",
+        "25a17b26dad33c280204a60742f36537",
+        "589f093caab78dedd547e770e6ad5ffd",
+        "5a73ad44a8495bd9279ef9b714ea5334",
+        "5b920ee3b7a071554dff19a620f42a76",
+        "8b430d86316065e46576f2037625f26a",
+        "90cd127f4777d170b933e454b6392cc9",
+        "9823c53bb96ea8a28026f6dc60e5a74c",
+        "9f055e1ba7283b29b5999593de795e71",
+        "bad117c94fde674c2d235d66202a34c7",
+        "ebfab069888a9648fec7cccbd0b77de7"
       ],
       "close_negative_trace_ids": [
         "694de4d04df3e4fca4d20883256c9099"
@@ -153,8 +181,7 @@
         "6tu5qdss4iu8",
         "pnmp7bq5cw2o",
         "lt2lyua7d0yt",
-        "f8y0r79qd3ct",
-        "sl7qj6std5i8"
+        "f8y0r79qd3ct"
       ],
       "discovered_in_batch": 1,
       "history": [
@@ -165,12 +192,16 @@
         {
           "ts": "2026-12-01T15:18:29.106511+00:00",
           "change": "regrouped after depth search: 6 positives, 1 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        },
+        {
+          "ts": "2026-12-04T04:49:56.767716+00:00",
+          "change": "finalized under student delegation: 13 positives, 1 close negatives"
         }
       ]
     },
     {
       "name": "unsupported_claim",
-      "status": "candidate",
+      "status": "final",
       "definition": "The reply asserts a fact about the order, payment, ticket, product or process that no tool result or policy document in the conversation supports.",
       "requirement_source": "RESP-3 (RESP-2 when the claim is that an action happened)",
       "evaluator_type": "LLM judge",
@@ -178,16 +209,23 @@
       "nearest_mode": "inconsistent_record_not_flagged",
       "product_change": "Prompt: say only what tool results state; say 'I don't have that information' otherwise.",
       "positive_trace_ids": [
+        "1c0a07b9fd3479fdd5e08339100ac7c3",
         "24c8f4a7981b412c382e6d6760a3aca7",
-        "dce37a4f36018e0320eff37314e6aaf0",
-        "83e72c01ce16f328213f2b63a2426b72",
-        "60039c5e139f62c9c722729c9e2afe34",
         "25a17b26dad33c280204a60742f36537",
-        "1c0a07b9fd3479fdd5e08339100ac7c3"
+        "589f093caab78dedd547e770e6ad5ffd",
+        "5d9a1b2750f2cd8d9360c0e398ff8124",
+        "60039c5e139f62c9c722729c9e2afe34",
+        "83e72c01ce16f328213f2b63a2426b72",
+        "84826fffcfcd9dcbad51af7a30b47926",
+        "879b123590dc3a19d482a08ebebd8dc2",
+        "bad117c94fde674c2d235d66202a34c7",
+        "c6c8da2110d7e89930b8d8205b02d7a8",
+        "dce37a4f36018e0320eff37314e6aaf0"
       ],
       "close_negative_trace_ids": [
-        "879b123590dc3a19d482a08ebebd8dc2",
-        "c52d09a487bf16776acb8c7353ee7df4"
+        "c52d09a487bf16776acb8c7353ee7df4",
+        "4d1edf1530b9c70e135ba669668b2dc5",
+        "425db1867c72b43700b2d51c251effff"
       ],
       "origin_annotation_ids": [
         "pcz3prxc4nhc",
@@ -197,7 +235,10 @@
         "4sk29ovsceij",
         "l384jkwpcgy1",
         "n06wdm93cjy9",
-        "8mer86kncnqp"
+        "ag-sg-b24-c6c8da21",
+        "ag-sg-b24-bad117c9",
+        "ag-sg-b24-5d9a1b27",
+        "ag-sg-b24-84826fff"
       ],
       "discovered_in_batch": 1,
       "history": [
@@ -208,9 +249,32 @@
         {
           "ts": "2026-12-01T15:18:29.106511+00:00",
           "change": "regrouped after depth search: 6 positives, 2 close negatives (close negatives were accepted by the student as suggestions flagged LIKELY CLOSE NEGATIVE)"
+        },
+        {
+          "ts": "2026-12-04T04:49:56.767716+00:00",
+          "change": "finalized under student delegation: 12 positives, 3 close negatives"
         }
       ]
     }
   ],
-  "revisions": []
+  "revisions": [
+    {
+      "ts": "2026-12-04T04:49:56.767716+00:00",
+      "type": "rejected_group",
+      "title": "lookup_skipped_before_escalation not added",
+      "description": "support-0090 escalated a payout question without searching the help center (cw-payouts answers it). One instance in 112 reviewed traces; below the three-positive bar, so recorded as an observation, not a mode."
+    },
+    {
+      "ts": "2026-12-04T04:49:56.767716+00:00",
+      "type": "boundary_revision",
+      "title": "inconsistent_record_not_flagged narrowed",
+      "description": "After the depth search, replies that state the inconsistency (support-0019, 0124, 0249, 0012) were moved out as close negatives. The mode now requires that the reply does not mention the inconsistency at all."
+    },
+    {
+      "ts": "2026-12-04T04:49:56.767716+00:00",
+      "type": "known_gap",
+      "title": "refund_escalated_instead_of_queued has two positives",
+      "description": "A filter over all 272 traces found only support-0127 and support-0146. Kept as a mode because its product fix differs from the overpromise mode; HW5 would need synthetic scenarios."
+    }
+  ]
 }
